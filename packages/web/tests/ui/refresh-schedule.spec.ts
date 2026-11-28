@@ -246,7 +246,6 @@ test('given changed readings when an automatic tick runs in the six-hour range t
     await expect(page.getByLabel('Current readings').locator('article').nth(index)).toContainText(
       `${changedReadings[deviceName].temperature.toFixed(1)}°C`,
     );
-    await expect(page.locator(`[id="history-${deviceName}"] .recharts-line-curve`)).toHaveCount(3);
   }
 
   await expect(page.locator('header strong')).toHaveText('06 Oct · 14:00:00');

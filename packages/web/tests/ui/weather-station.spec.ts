@@ -80,6 +80,24 @@ test('given history for an unconfigured meter when opening the dashboard then re
   await expect(page.locator('[id="history-unconfigured-device"]')).toHaveCount(0);
 });
 
+test('given a distant chart when scrolling to it and back then its plot mounts once approached and remains available', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 714 });
+  await page.route('**/get-latest-measure?*', (route) => route.fulfill({ json: latest }));
+  await page.route('**/get-chart-history?*', (route) => route.fulfill({ json: history }));
+  await page.goto('/');
+  const card = page.locator('[id^="history-"] section').last();
+  const plot = card.locator('.recharts-cartesian-grid');
+  await expect(card.getByTestId('high-value')).toBeVisible();
+  await expect(plot).toHaveCount(0);
+  await card.scrollIntoViewIfNeeded();
+  await expect(plot).toBeInViewport();
+  await page.getByLabel('Current readings').scrollIntoViewIfNeeded();
+  await expect(plot).not.toBeInViewport();
+  await expect(plot).toHaveCount(1);
+});
+
 test('given a delayed history response when opening the dashboard then shows placeholders followed by the loaded chart', async ({
   page,
 }) => {

@@ -77,6 +77,10 @@ for (const { metric, label, expectedReadout } of [
       { exact: true },
     );
 
+    await page
+      .locator(`[id="history-${measurementStore.deviceName}"] section`)
+      .filter({ hasText: new RegExp(label, 'i') })
+      .scrollIntoViewIfNeeded();
     await chart.scrollIntoViewIfNeeded();
     const plot = chart.locator('.recharts-cartesian-grid');
     await expect(plot).toBeVisible();

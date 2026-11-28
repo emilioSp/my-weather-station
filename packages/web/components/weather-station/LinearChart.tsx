@@ -49,13 +49,68 @@ type LinearChartProps = {
   measurements: Measurement[];
 };
 
-export const LinearChart = ({
-  meterTheme,
-  metric,
-  range,
-  sensor,
-  measurements,
-}: LinearChartProps) => {
+export const LinearChart = (props: LinearChartProps) => {
+  const { measurements, metric } = props;
+
+  const extrema = React.useMemo(
+    () => getRangeExtrema({ measurements, metric }),
+    [measurements, metric],
+  );
+
+  return (
+    <ChartCard metric={metric} extrema={extrema}>
+      {extrema === null ? (
+        <div className="grid h-[310px] place-items-center text-sm text-[#9bad9e]">
+          No measurements in this range.
+        </div>
+      ) : (
+        <DeferredPlot {...props} extrema={extrema} />
+      )}
+    </ChartCard>
+  );
+};
+
+type PlotProps = LinearChartProps & { extrema: RangeExtrema };
+
+const DeferredPlot = (props: PlotProps) => {
+  const container = React.useRef<HTMLDivElement>(null);
+  const [ready, setReady] = React.useState(false);
+
+  React.useEffect(() => {
+    const element = container.current;
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          setReady(true);
+        }
+      },
+      { rootMargin: '300px 0px' },
+    );
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={container}>
+      {ready ? (
+        <Plot {...props} />
+      ) : (
+        <>
+          <div className="mt-4 min-h-19 sm:hidden" />
+          <div className="mt-4 h-[380px] sm:mt-[18px]" />
+        </>
+      )}
+    </div>
+  );
+};
+
+const Plot = ({ measurements, metric, sensor, range, meterTheme, extrema }: PlotProps) => {
   const [touchTooltipActive, setTouchTooltipActive] = React.useState<boolean | null>(null);
 
   const [touchMeasurement, setTouchMeasurement] = React.useState<ChartDatum | null>(null);
@@ -69,23 +124,8 @@ export const LinearChart = ({
     [measurements],
   );
 
-  const extrema = React.useMemo(
-    () => getRangeExtrema({ measurements, metric }),
-    [measurements, metric],
-  );
-
-  if (extrema === null) {
-    return (
-      <ChartCard metric={metric} extrema={null}>
-        <div className="grid h-[310px] place-items-center text-sm text-[#9bad9e]">
-          No measurements in this range.
-        </div>
-      </ChartCard>
-    );
-  }
-
   return (
-    <ChartCard metric={metric} extrema={extrema}>
+    <>
       <div
         className="mt-4 grid min-h-19 rounded-md border border-[#53675e] bg-[#10191b] px-3 py-2.5 text-xs sm:hidden"
         data-testid={`${sensor}-${metric}-touch-readout`}
@@ -163,7 +203,7 @@ export const LinearChart = ({
           </LineChart>
         </ResponsiveContainer>
       </div>
-    </ChartCard>
+    </>
   );
 };
 
