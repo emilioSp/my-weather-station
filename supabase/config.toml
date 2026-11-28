@@ -1,7 +1,7 @@
 project_id = "my-weather-station"
 
 [api]
-enabled = true
+enabled = false
 port = 54321
 
 [db]

@@ -3,10 +3,7 @@
 ## Architecture
 
 ```text
-main.tsx
-  -> view
-     -> API module
-        -> external service
+main.tsx → WeatherStation → useWeatherStation → web API modules → @wx/api backend
 ```
 
 - Keep external service access in dedicated API modules.
@@ -14,20 +11,10 @@ main.tsx
 - Keep application configuration in a dedicated module.
 - Validate configuration at startup when it comes from external input.
 
-## React components
-
-- Use functional components and hooks.
-- Put each component in a file named after the component.
-- Export components with `export const Component = () => {}`.
-- Define a `<ComponentName>Props` type above a component when it has props.
-- Access built-in hooks through the `React` namespace, such as `React.useState()`.
-- Use `useMemo` and `useCallback` only when React Compiler does not optimize the case and the benefit exceeds the maintenance cost.
-- Do not use nested ternaries in JSX. Use guard clauses or single-level conditions.
-
 ## Tests
 
 - Import Playwright's coverage-enabled `test` from `#tests/utils/test.ts`.
-- Do not use XPath locators. Use `data-testid` attributes instead.
+- Prefer `getByRole` or `getByLabel`. Use `getByTestId` when no suitable role or label exists. Do not use XPath.
 - Assert user-visible results, not loading indicators alone.
 - Do not use fixed waits. Wait for an expected UI value or state.
 
@@ -54,7 +41,6 @@ main.tsx
   the local API on port `4175`.
 - Seed committed measurements with unique IDs and recent timestamps. Insert newer measurements before testing refresh behavior.
 - Use fixture teardown with `try/finally` to delete only the inserted IDs, including on failures. Never truncate tables or assume the local database is empty.
-- Do not use transaction rollback for isolation: The API reads through separate connections and cannot see uncommitted test data.
 - Browser clock control is allowed, but it does not change PostgreSQL's clock. Keep measurement timestamps inside the requested range and out of the database's future.
 - `npm run test:e2e -w @wx/web` currently runs both UI and E2E tests, excluding visual tests. Select `--project=chromium --project=webkit` to run only real E2E tests.
 
