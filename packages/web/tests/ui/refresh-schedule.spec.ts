@@ -1,5 +1,5 @@
 // Verify dashboard refresh behavior with explicit responses and browser clock changes.
-import { expect } from '@playwright/test';
+import { expect, type Route } from '@playwright/test';
 
 import {
   DashboardScenario,
@@ -51,6 +51,36 @@ test('given one meter reports later than another when the older meter updates wi
 
   await expect(laggingCard).toContainText('20.0°C');
   expect(scenario.historyQueries).toHaveLength(1);
+});
+
+test('given a plotted temperature when refreshed history is delayed then the chart stays visible with its previous maximum until the new maximum arrives', async ({
+  page,
+}) => {
+  const scenario = new DashboardScenario(page);
+
+  const responses: DashboardResponses = {
+    readings: { status: 200, json: initialReadings },
+    history: { status: 200, json: initialHistory },
+  };
+
+  await scenario.mockDashboardResponses(responses);
+  await page.goto('/');
+  const card = page.locator(`[id="history-${primaryDevice}"] section`).first();
+  const plot = card.locator('.recharts-cartesian-grid');
+  await expect(plot).toBeVisible();
+  await expect(card.getByTestId('high-value')).toHaveText('25.0°C');
+
+  responses.readings = { status: 200, json: changedReadings };
+  const pendingHistory = Promise.withResolvers<Route>();
+  await page.route('**/get-chart-history?*', (route) => pendingHistory.resolve(route));
+  await scenario.button().click();
+  const route = await pendingHistory.promise;
+  await expect(page.getByLabel('Current readings')).toContainText('26.0°C');
+  await expect(plot).toBeVisible();
+  await expect(card.getByTestId('high-value')).toHaveText('25.0°C');
+
+  await route.fulfill({ json: changedHistory });
+  await expect(card.getByTestId('high-value')).toHaveText('26.0°C');
 });
 
 test('given loaded readings when manual refresh and range changes occur between ticks then keeps the original minute boundaries and unchanged charts', async ({
