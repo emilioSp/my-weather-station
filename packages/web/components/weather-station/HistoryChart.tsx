@@ -10,6 +10,7 @@ import {
 import { formatChartTime } from '#utils/formatChartTime.util.ts';
 import { formatMeasurementValue } from '#utils/formatMeasurementValue.util.ts';
 import { getRangeExtrema, type RangeExtrema } from '#utils/getRangeExtrema.util.ts';
+import type { ChartMeasurement } from '#utils/toChartMeasurement.util.ts';
 import { chartMetricDetails, type WeatherMetric } from '#utils/weather-metrics.ts';
 
 type HistoryChartProps = Omit<MeasurementPlotProps, 'extrema'>;
@@ -91,18 +92,8 @@ const ChartCard = ({ metric, extrema, children }: ChartCardProps) => {
           </div>
         </div>
         <div className="grid grid-cols-[max-content_max-content] gap-4 sm:justify-end">
-          <Extrema
-            label="Low"
-            metric={metric}
-            value={extrema?.low ?? null}
-            measuredAt={extrema?.lowMeasuredAt ?? null}
-          />
-          <Extrema
-            label="High"
-            metric={metric}
-            value={extrema?.high ?? null}
-            measuredAt={extrema?.highMeasuredAt ?? null}
-          />
+          <Extrema label="Low" metric={metric} measurement={extrema?.low ?? null} />
+          <Extrema label="High" metric={metric} measurement={extrema?.high ?? null} />
         </div>
       </div>
       {children}
@@ -113,23 +104,27 @@ const ChartCard = ({ metric, extrema, children }: ChartCardProps) => {
 type ExtremaProps = {
   label: string;
   metric: WeatherMetric;
-  value: number | null;
-  measuredAt: string | null;
+  measurement: ChartMeasurement | null;
 };
 
-const Extrema = ({ label, metric, value, measuredAt }: ExtremaProps) => (
+const Extrema = ({ label, metric, measurement }: ExtremaProps) => (
   <div className="grid gap-[5px]">
     <div className="flex items-baseline gap-1 whitespace-nowrap">
       <span className="text-[14px] font-semibold tracking-[-0.01em] text-[#9bad9e] capitalize">
         {label}
       </span>
       <b className="text-[15px] tracking-[-0.05em]" data-testid={`${label.toLowerCase()}-value`}>
-        {value === null ? '—' : formatMeasurementValue({ value, metric })}
+        {measurement === null
+          ? '—'
+          : formatMeasurementValue({ value: measurement[metric], metric })}
       </b>
     </div>
-    {measuredAt !== null && (
-      <time className="text-[13px] whitespace-nowrap text-[#9bad9e]" dateTime={measuredAt}>
-        {formatChartTime(Date.parse(measuredAt)).join(' · ')}
+    {measurement !== null && (
+      <time
+        className="text-[13px] whitespace-nowrap text-[#9bad9e]"
+        dateTime={measurement.measured_at}
+      >
+        {formatChartTime(measurement.timestamp).join(' · ')}
       </time>
     )}
   </div>

@@ -1,6 +1,7 @@
 // Group the history charts for one sensor on the weather dashboard.
 
 import type { Measurement } from '@wx/shared';
+import * as React from 'react';
 import type { IconType } from 'react-icons';
 import { FaArrowUp } from 'react-icons/fa6';
 
@@ -13,6 +14,7 @@ import {
 import type { ChartRange } from '#utils/chart-ranges.ts';
 import { getHistorySectionId } from '#utils/getHistorySectionId.util.ts';
 import type { MeterTheme } from '#utils/getMeterTheme.util.ts';
+import { toChartMeasurement } from '#utils/toChartMeasurement.util.ts';
 import { WEATHER_METRICS, type WeatherMetric } from '#utils/weather-metrics.ts';
 
 const chartMetrics: WeatherMetric[] = [
@@ -41,50 +43,54 @@ export const SensorHistorySection = ({
   meterTheme,
   range,
   sensor,
-}: SensorHistorySectionProps) => (
-  <section
-    className="rounded-2xl border border-[#2b3a38] bg-[#15201f]"
-    id={getHistorySectionId(sensor)}
-  >
-    <div className="grid grid-cols-[1fr_auto] items-center gap-4 p-5 sm:p-[23px]">
-      <span className="meter-history-heading flex items-center gap-2 capitalize text-sm">
-        <span
-          aria-hidden="true"
-          className={`meter-indicator ${meterTheme.themeClassName}`}
-          data-testid={`${sensor}-history-indicator`}
-        />
-        <span>{sensor}</span>
-        <Icon
-          aria-hidden="true"
-          className="text-base text-[#eaf0e9]"
-          data-testid={`${sensor}-history-icon`}
-        />
-      </span>
-      <IconButton
-        aria-label={`Scroll back to top for ${sensor}`}
-        className="text-[#9bad9e]"
-        title="Scroll back to top"
-        onClick={scrollToTop}
-      >
-        <FaArrowUp aria-hidden="true" className="size-5" />
-      </IconButton>
-    </div>
-    <div className="grid gap-4 px-3 pb-3 sm:px-[23px] sm:pb-[23px]">
-      {isLoading
-        ? chartMetrics.map((metric) => <ChartLoadingPlaceholder key={`${sensor}-${metric}`} />)
-        : chartMetrics.map((metric) => (
-            <HistoryChart
-              key={`${sensor}-${metric}`}
-              meterTheme={meterTheme}
-              metric={metric}
-              range={range}
-              sensor={sensor}
-              measurements={measurements}
-            />
-          ))}
-    </div>
-  </section>
-);
+}: SensorHistorySectionProps) => {
+  const chartData = React.useMemo(() => measurements.map(toChartMeasurement), [measurements]);
+
+  return (
+    <section
+      className="rounded-2xl border border-[#2b3a38] bg-[#15201f]"
+      id={getHistorySectionId(sensor)}
+    >
+      <div className="grid grid-cols-[1fr_auto] items-center gap-4 p-5 sm:p-[23px]">
+        <span className="meter-history-heading flex items-center gap-2 capitalize text-sm">
+          <span
+            aria-hidden="true"
+            className={`meter-indicator ${meterTheme.themeClassName}`}
+            data-testid={`${sensor}-history-indicator`}
+          />
+          <span>{sensor}</span>
+          <Icon
+            aria-hidden="true"
+            className="text-base text-[#eaf0e9]"
+            data-testid={`${sensor}-history-icon`}
+          />
+        </span>
+        <IconButton
+          aria-label={`Scroll back to top for ${sensor}`}
+          className="text-[#9bad9e]"
+          title="Scroll back to top"
+          onClick={scrollToTop}
+        >
+          <FaArrowUp aria-hidden="true" className="size-5" />
+        </IconButton>
+      </div>
+      <div className="grid gap-4 px-3 pb-3 sm:px-[23px] sm:pb-[23px]">
+        {isLoading
+          ? chartMetrics.map((metric) => <ChartLoadingPlaceholder key={`${sensor}-${metric}`} />)
+          : chartMetrics.map((metric) => (
+              <HistoryChart
+                key={`${sensor}-${metric}`}
+                meterTheme={meterTheme}
+                metric={metric}
+                range={range}
+                sensor={sensor}
+                measurements={chartData}
+              />
+            ))}
+      </div>
+    </section>
+  );
+};
 
 const ChartLoadingPlaceholder = () => (
   <section

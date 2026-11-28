@@ -29,9 +29,7 @@ export const WeatherStationHeader = ({
           Latest available measurement
         </div>
         <strong className="mt-1 block text-[13px]">
-          {latestMeasuredAt === null
-            ? 'No readings yet'
-            : formatMeasuredAt(new Date(latestMeasuredAt).toISOString())}
+          {latestMeasuredAt === null ? 'No readings yet' : formatMeasuredAt(latestMeasuredAt)}
         </strong>
       </div>
       <IconButton

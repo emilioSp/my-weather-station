@@ -1,17 +1,14 @@
 // Select metric extrema and earliest tied dates for dashboard history charts.
-import type { Measurement } from '@wx/shared';
-
+import type { ChartMeasurement } from '#utils/toChartMeasurement.util.ts';
 import type { WeatherMetric } from '#utils/weather-metrics.ts';
 
 export type RangeExtrema = {
-  low: number;
-  high: number;
-  lowMeasuredAt: string;
-  highMeasuredAt: string;
+  low: ChartMeasurement;
+  high: ChartMeasurement;
 };
 
 type GetRangeExtremaInput = {
-  measurements: Measurement[];
+  measurements: ChartMeasurement[];
   metric: WeatherMetric;
 };
 
@@ -19,38 +16,21 @@ export const getRangeExtrema = ({
   measurements,
   metric,
 }: GetRangeExtremaInput): RangeExtrema | null => {
-  if (measurements.length === 0) {
-    return null;
+  if (measurements.length === 0) return null;
+
+  let low = measurements[0];
+  let high = measurements[0];
+
+  for (const row of measurements) {
+    if (row[metric] < low[metric] || (row[metric] === low[metric] && row.timestamp < low.timestamp))
+      low = row;
+
+    if (
+      row[metric] > high[metric] ||
+      (row[metric] === high[metric] && row.timestamp < high.timestamp)
+    )
+      high = row;
   }
 
-  const { low, high } = measurements.reduce(
-    (result, measurement) => {
-      const isEarlierThanLow =
-        Date.parse(measurement.measured_at) < Date.parse(result.low.measured_at);
-
-      const isEarlierThanHigh =
-        Date.parse(measurement.measured_at) < Date.parse(result.high.measured_at);
-
-      return {
-        low:
-          measurement[metric] < result.low[metric] ||
-          (measurement[metric] === result.low[metric] && isEarlierThanLow)
-            ? measurement
-            : result.low,
-        high:
-          measurement[metric] > result.high[metric] ||
-          (measurement[metric] === result.high[metric] && isEarlierThanHigh)
-            ? measurement
-            : result.high,
-      };
-    },
-    { low: measurements[0], high: measurements[0] },
-  );
-
-  return {
-    low: low[metric],
-    high: high[metric],
-    lowMeasuredAt: low.measured_at,
-    highMeasuredAt: high.measured_at,
-  };
+  return { low, high };
 };
