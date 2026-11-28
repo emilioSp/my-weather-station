@@ -3,6 +3,8 @@
 Reads BLE advertisements from SwitchBot indoor and outdoor meters using [`@stoprocent/noble`](https://www.npmjs.com/package/@stoprocent/noble), stores the measurements in
 PostgreSQL, and shows them in a web app.
 
+[Deployment architecture diagram](docs/architecture.md)
+
 ## Repository layout
 
 An npm workspaces monorepo.
