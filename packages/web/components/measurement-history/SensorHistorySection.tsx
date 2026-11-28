@@ -29,6 +29,7 @@ type SensorHistorySectionProps = {
   measurements: Measurement[];
   meterTheme: MeterTheme;
   range: ChartRange;
+  revealRangeChange: boolean;
   sensor: string;
 };
 
@@ -42,6 +43,7 @@ export const SensorHistorySection = ({
   measurements,
   meterTheme,
   range,
+  revealRangeChange,
   sensor,
 }: SensorHistorySectionProps) => {
   const chartData = React.useMemo(() => measurements.map(toChartMeasurement), [measurements]);
@@ -83,6 +85,7 @@ export const SensorHistorySection = ({
                 meterTheme={meterTheme}
                 metric={metric}
                 range={range}
+                revealRangeChange={revealRangeChange}
                 sensor={sensor}
                 measurements={chartData}
               />

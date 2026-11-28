@@ -28,9 +28,11 @@ const plotPlaceholder = (
   </>
 );
 
-type HistoryChartProps = Omit<MeasurementPlotProps, 'extrema'>;
+type HistoryChartProps = Omit<MeasurementPlotProps, 'extrema'> & {
+  revealRangeChange?: boolean;
+};
 
-export const HistoryChart = (props: HistoryChartProps) => {
+export const HistoryChart = ({ revealRangeChange = false, ...props }: HistoryChartProps) => {
   const { measurements, metric } = props;
 
   const extrema = React.useMemo(
@@ -45,27 +47,36 @@ export const HistoryChart = (props: HistoryChartProps) => {
           No measurements in this range.
         </div>
       ) : (
-        <DeferredPlot {...props} extrema={extrema} />
+        <DeferredPlot {...props} extrema={extrema} revealRangeChange={revealRangeChange} />
       )}
     </ChartCard>
   );
 };
 
-const DeferredPlot = (props: MeasurementPlotProps) => {
+type DeferredPlotProps = MeasurementPlotProps & { revealRangeChange: boolean };
+
+const DeferredPlot = ({ revealRangeChange, ...props }: DeferredPlotProps) => {
   const container = React.useRef<HTMLDivElement>(null);
-  const [ready, setReady] = React.useState(false);
+  const [plot, setPlot] = React.useState<{ reveal: boolean } | null>(null);
 
   React.useEffect(() => {
     const element = container.current;
 
-    if (!element) return;
+    if (!element || plot !== null) return;
+
+    let reveal = revealRangeChange;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          observer.disconnect();
-          setReady(true);
+        if (!entry.isIntersecting) {
+          // A distant plot should not play the old transition when scrolled to later.
+          reveal = false;
+
+          return;
         }
+
+        observer.disconnect();
+        setPlot({ reveal });
       },
       { rootMargin: '300px 0px' },
     );
@@ -73,12 +84,12 @@ const DeferredPlot = (props: MeasurementPlotProps) => {
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, []);
+  }, [plot, revealRangeChange]);
 
   return (
-    <div ref={container}>
+    <div ref={container} className={plot?.reveal ? 'range-reveal' : undefined}>
       <React.Suspense fallback={plotPlaceholder}>
-        {ready ? <MeasurementPlot {...props} /> : plotPlaceholder}
+        {plot === null ? plotPlaceholder : <MeasurementPlot {...props} />}
       </React.Suspense>
     </div>
   );

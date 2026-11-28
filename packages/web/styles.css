@@ -78,6 +78,22 @@ body {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .range-reveal .recharts-wrapper {
+    animation: range-reveal 460ms ease-in-out;
+  }
+}
+
+@keyframes range-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
 @media (min-width: 1024px) {
   [aria-label='Current readings'] {
     grid-template-columns: repeat(3, minmax(0, 1fr));

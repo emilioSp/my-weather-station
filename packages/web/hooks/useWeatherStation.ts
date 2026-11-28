@@ -44,6 +44,7 @@ export const useWeatherStation = () => {
   >(null);
 
   const [rangeKey, setRangeKey] = React.useState<ChartRangeKey>(CHART_RANGES.LAST_THREE_DAYS);
+  const [revealRangeChange, setRevealRangeChange] = React.useState(false);
 
   const [isRefreshing, setIsRefreshing] = React.useState(true);
   const busy = React.useRef(false);
@@ -99,6 +100,7 @@ export const useWeatherStation = () => {
       if (currentMeasurements === null || latestTimestamp !== latestMeasuredAt) {
         if (measurementHistory instanceof Error) setMeasurementHistory(null);
         setLatestMeasurementsResult(latestRows);
+        setRevealRangeChange(false);
         await loadHistory({ latestTimestamp, range: currentRange });
       }
     } catch (cause) {
@@ -132,6 +134,7 @@ export const useWeatherStation = () => {
     busy.current = true;
     setIsRefreshing(true);
     setRangeKey(nextRangeKey);
+    setRevealRangeChange(true);
     setMeasurementHistory(null);
     await loadHistory({ latestTimestamp: latestMeasuredAt, range: chartRanges[nextRangeKey] });
     busy.current = false;
@@ -149,6 +152,7 @@ export const useWeatherStation = () => {
     isHistoryLoading: measurementHistory === null,
     measurementsByDeviceName: measurementHistory instanceof Error ? {} : (measurementHistory ?? {}),
     rangeIndex,
+    revealRangeChange,
     refreshMeasurements,
     changeRange,
   };

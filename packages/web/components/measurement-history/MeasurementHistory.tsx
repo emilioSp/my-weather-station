@@ -15,6 +15,7 @@ type MeasurementHistoryProps = {
   isRefreshing: boolean;
   range: ChartRange;
   rangeIndex: number;
+  revealRangeChange: boolean;
   onRangeIndexChange: (rangeIndex: number) => void;
 };
 
@@ -25,6 +26,7 @@ export const MeasurementHistory = ({
   isRefreshing,
   range,
   rangeIndex,
+  revealRangeChange,
   onRangeIndexChange,
 }: MeasurementHistoryProps) => {
   const historyDevices = environment.DEVICES.map((device, index) => ({
@@ -58,6 +60,7 @@ export const MeasurementHistory = ({
             measurements={measurements}
             meterTheme={meterTheme}
             range={range}
+            revealRangeChange={revealRangeChange}
             sensor={device.deviceName}
           />
         ))

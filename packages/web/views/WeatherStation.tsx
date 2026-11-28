@@ -18,6 +18,7 @@ export const WeatherStation = () => {
     isHistoryLoading,
     measurementsByDeviceName,
     rangeIndex,
+    revealRangeChange,
     refreshMeasurements,
     changeRange,
   } = useWeatherStation();
@@ -42,6 +43,7 @@ export const WeatherStation = () => {
               isLoading={isHistoryLoading}
               range={currentRange}
               rangeIndex={rangeIndex}
+              revealRangeChange={revealRangeChange}
               onRangeIndexChange={changeRange}
             />
           </>

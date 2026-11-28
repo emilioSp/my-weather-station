@@ -98,6 +98,41 @@ test('given a distant chart when scrolling to it and back then its plot mounts o
   await expect(plot).toHaveCount(1);
 });
 
+for (const { motion, label, animation, outcome } of [
+  {
+    motion: 'no-preference',
+    label: 'motion enabled',
+    animation: 'range-reveal',
+    outcome: 'is revealed with a wipe',
+  },
+  {
+    motion: 'reduce',
+    label: 'reduced motion enabled',
+    animation: 'none',
+    outcome: 'appears without animation',
+  },
+] as const) {
+  test(`given ${label} when zooming into the chart then the new plot ${outcome}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.route('**/get-latest-measure?*', (route) => route.fulfill({ json: latest }));
+    await page.route('**/get-chart-history?*', (route) => route.fulfill({ json: history }));
+    await page.goto('/');
+
+    await page.getByRole('button', { name: 'Zoom in' }).click();
+
+    const chart = page.getByLabel(
+      `Interactive temperature chart for ${primaryDevice} measurements in last day.`,
+      { exact: true },
+    );
+
+    const plot = page.locator('.recharts-wrapper').filter({ has: chart });
+    await expect(plot).toBeVisible();
+    await expect(plot).toHaveCSS('animation-name', animation);
+  });
+}
+
 test('given a delayed history response when opening the dashboard then shows placeholders followed by the loaded chart', async ({
   page,
 }) => {
