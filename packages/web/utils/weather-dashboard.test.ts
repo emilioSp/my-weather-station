@@ -5,11 +5,12 @@ import { readFileSync } from 'node:fs';
 import type { Measurement } from '@wx/shared';
 import { describe, expect, it } from 'vitest';
 
+import { getRangeExtrema } from '#components/measurement-history/utils/getRangeExtrema.util.ts';
+import { toChartMeasurement } from '#components/measurement-history/utils/toChartMeasurement.util.ts';
 import { formatChartTime } from '#utils/formatChartTime.util.ts';
 import { formatMeasuredAt } from '#utils/formatMeasuredAt.util.ts';
 import { formatMeasurementValue } from '#utils/formatMeasurementValue.util.ts';
 import { getLatestTimestamp } from '#utils/getLatestTimestamp.util.ts';
-import { getRangeExtrema } from '#utils/getRangeExtrema.util.ts';
 import { getSignalPercentage } from '#utils/getSignalPercentage.util.ts';
 import { WEATHER_METRICS } from '#utils/weather-metrics.ts';
 
@@ -27,7 +28,7 @@ type TemperaturePair = {
 
 describe('weather dashboard utilities', () => {
   it('given a UTC timestamp when formatting a measurement then returns Rome time including seconds', () => {
-    expect(formatMeasuredAt('2026-01-01T12:34:56Z')).toBe('01 Jan · 13:34:56');
+    expect(formatMeasuredAt(Date.parse('2026-01-01T12:34:56Z'))).toBe('01 Jan · 13:34:56');
   });
 
   it('given a UTC timestamp when formatting a chart label then returns the Rome date and minute', () => {
@@ -71,7 +72,7 @@ describe('weather dashboard utilities', () => {
     },
   ])('Rome formatting: $label', ({ label, measuredAt, date, time }) => {
     it(`given ${label} when formatting a measurement then shows the Rome date and time with seconds`, () => {
-      expect(formatMeasuredAt(measuredAt)).toBe(`${date} · ${time}:59`);
+      expect(formatMeasuredAt(Date.parse(measuredAt))).toBe(`${date} · ${time}:59`);
     });
 
     it(`given ${label} when formatting a chart label then shows the Rome date and minute`, () => {
@@ -110,14 +111,12 @@ describe('weather dashboard utilities', () => {
 
     expect(
       getRangeExtrema({
-        measurements: [older, newest, oldest, newer],
+        measurements: [older, newest, oldest, newer].map(toChartMeasurement),
         metric: WEATHER_METRICS.TEMPERATURE,
       }),
-    ).toEqual({
-      low: 10,
-      high: 30,
-      lowMeasuredAt: '2026-01-01T00:00:00Z',
-      highMeasuredAt: '2026-01-02T00:00:00Z',
+    ).toMatchObject({
+      low: { temperature: 10, measured_at: '2026-01-01T00:00:00Z' },
+      high: { temperature: 30, measured_at: '2026-01-02T00:00:00Z' },
     });
   });
 
@@ -130,12 +129,13 @@ describe('weather dashboard utilities', () => {
     );
 
     expect(
-      getRangeExtrema({ measurements: [earlier, later], metric: WEATHER_METRICS.TEMPERATURE }),
-    ).toEqual({
-      low: 18.01,
-      high: 18.04,
-      lowMeasuredAt: later.measured_at,
-      highMeasuredAt: earlier.measured_at,
+      getRangeExtrema({
+        measurements: [earlier, later].map(toChartMeasurement),
+        metric: WEATHER_METRICS.TEMPERATURE,
+      }),
+    ).toMatchObject({
+      low: { temperature: 18.01, measured_at: later.measured_at },
+      high: { temperature: 18.04, measured_at: earlier.measured_at },
     });
   });
 
@@ -153,11 +153,11 @@ describe('weather dashboard utilities', () => {
         ),
       );
 
-      expect(getRangeExtrema({ measurements, metric })).toEqual({
-        low,
-        high,
-        lowMeasuredAt: '2026-10-06T06:00:00Z',
-        highMeasuredAt: '2026-10-06T09:00:00Z',
+      expect(
+        getRangeExtrema({ measurements: measurements.map(toChartMeasurement), metric }),
+      ).toMatchObject({
+        low: { [metric]: low, measured_at: '2026-10-06T06:00:00Z' },
+        high: { [metric]: high, measured_at: '2026-10-06T09:00:00Z' },
       });
     },
   );

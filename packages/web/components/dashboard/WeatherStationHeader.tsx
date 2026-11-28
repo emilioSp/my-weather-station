@@ -2,8 +2,8 @@
 
 import { FaArrowsRotate, FaTemperatureHalf } from 'react-icons/fa6';
 
+import { WeatherStationClock } from '#components/dashboard/WeatherStationClock.tsx';
 import { IconButton } from '#components/primitives/IconButton.tsx';
-import { WeatherStationClock } from '#components/weather-station/WeatherStationClock.tsx';
 import { formatMeasuredAt } from '#utils/formatMeasuredAt.util.ts';
 
 type WeatherStationHeaderProps = {
@@ -29,9 +29,7 @@ export const WeatherStationHeader = ({
           Latest available measurement
         </div>
         <strong className="mt-1 block text-[13px]">
-          {latestMeasuredAt === null
-            ? 'No readings yet'
-            : formatMeasuredAt(new Date(latestMeasuredAt).toISOString())}
+          {latestMeasuredAt === null ? 'No readings yet' : formatMeasuredAt(latestMeasuredAt)}
         </strong>
       </div>
       <IconButton

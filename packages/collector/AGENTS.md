@@ -77,8 +77,8 @@ production pool is unchanged.
 
 ## Docker and Supabase local
 
-- Supabase CLI owns the local PostgreSQL and API stack.
-- The collector loads device and BLE settings from `packages/collector/.env` and connects to local Supabase PostgreSQL using `packages/shared/.env`.
+- Supabase CLI starts the local PostgreSQL instance. The collector writes directly to PostgreSQL.
+- In local development, `store-measure` loads device and BLE settings from `packages/collector/.env` and PostgreSQL settings from `packages/shared/.env`.
 - The Docker build context is the repository root because it contains the lockfile and `packages/shared`.
 - `docker-build-and-push` passes `../..` as the build context.
 - Keep the Docker ignore file named `Dockerfile.dockerignore`. A plain `.dockerignore` in this workspace does not apply to the root build context.

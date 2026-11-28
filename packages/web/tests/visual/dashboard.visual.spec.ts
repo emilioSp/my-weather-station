@@ -89,6 +89,13 @@ for (const viewport of [
       );
       await expect(page.locator('header strong')).toContainText('17:00:00');
       await expect(page.getByLabel('Loading chart')).toHaveCount(0);
+
+      for (const card of await page.locator('[id^="history-"] section').all()) {
+        await card.scrollIntoViewIfNeeded();
+        await expect(card.locator('.recharts-cartesian-grid')).toBeVisible();
+      }
+
+      await page.evaluate(() => window.scrollTo(0, 0));
       await expect(page.locator('.recharts-cartesian-grid')).toHaveCount(devices.length * 3);
       await page.evaluate(async () => {
         await document.fonts.ready;

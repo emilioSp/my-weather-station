@@ -67,7 +67,6 @@ export const useWeatherStation = () => {
       return;
     }
 
-    setMeasurementHistory(null);
     const placeholderDeadline = Date.now() + 100;
 
     try {
@@ -98,6 +97,7 @@ export const useWeatherStation = () => {
       const latestTimestamp = getLatestMeasuredAt(latestRows);
 
       if (currentMeasurements === null || latestTimestamp !== latestMeasuredAt) {
+        if (measurementHistory instanceof Error) setMeasurementHistory(null);
         setLatestMeasurementsResult(latestRows);
         await loadHistory({ latestTimestamp, range: currentRange });
       }
@@ -132,6 +132,7 @@ export const useWeatherStation = () => {
     busy.current = true;
     setIsRefreshing(true);
     setRangeKey(nextRangeKey);
+    setMeasurementHistory(null);
     await loadHistory({ latestTimestamp: latestMeasuredAt, range: chartRanges[nextRangeKey] });
     busy.current = false;
     setIsRefreshing(false);

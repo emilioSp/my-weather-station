@@ -3,6 +3,8 @@
 Reads BLE advertisements from SwitchBot indoor and outdoor meters using [`@stoprocent/noble`](https://www.npmjs.com/package/@stoprocent/noble), stores the measurements in
 PostgreSQL, and shows them in a web app.
 
+[Deployment architecture diagram](docs/architecture.md)
+
 ## Repository layout
 
 An npm workspaces monorepo.
@@ -71,7 +73,7 @@ attempt and defaults to 15 seconds. `SCAN_RETRIES` is the maximum number of atte
 `packages/shared/.env` contains the local Supabase PostgreSQL settings for the collector, API, and Knex. `POSTGRES_TIMEOUT_MS` sets the connection, query, and pool
 timeout and defaults to 15 seconds.
 
-`npm run supabase:status` shows the local API and PostgreSQL URLs.
+Use `npm run supabase:status` to find the local PostgreSQL URL. The web app uses the Node.js API started separately below, not the Supabase Data API.
 
 ### Web app
 

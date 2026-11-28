@@ -1,5 +1,4 @@
-// Render measurement charts and pointer readouts in the weather dashboard.
-import type { Measurement } from '@wx/shared';
+// Draw a historical measurement series and show pointer readouts once its plot is mounted.
 import * as React from 'react';
 import {
   CartesianGrid,
@@ -13,81 +12,79 @@ import {
   YAxis,
 } from 'recharts';
 
+import {
+  plotAreaClass,
+  touchReadoutAreaClass,
+} from '#components/measurement-history/plot-layout.ts';
+import type { RangeExtrema } from '#components/measurement-history/utils/getRangeExtrema.util.ts';
+import type { ChartMeasurement } from '#components/measurement-history/utils/toChartMeasurement.util.ts';
 import { type ChartRange } from '#utils/chart-ranges.ts';
 import { formatChartTime } from '#utils/formatChartTime.util.ts';
 import { formatMeasuredAt } from '#utils/formatMeasuredAt.util.ts';
 import { formatMeasurementValue } from '#utils/formatMeasurementValue.util.ts';
 import { formatTemperature } from '#utils/formatTemperature.util.ts';
 import type { MeterTheme } from '#utils/getMeterTheme.util.ts';
-import { getRangeExtrema, type RangeExtrema } from '#utils/getRangeExtrema.util.ts';
 import { WEATHER_METRICS, chartMetricDetails, type WeatherMetric } from '#utils/weather-metrics.ts';
-
-type Sensor = string;
-
-type ChartDatum = Measurement & {
-  timestamp: number;
-};
 
 type GetYAxisDomainInput = {
   metric: WeatherMetric;
-  extrema: { low: number; high: number };
+  extrema: RangeExtrema;
 };
 
 const getYAxisDomain = ({ metric, extrema }: GetYAxisDomainInput): [number, number] => {
   if (metric === WEATHER_METRICS.HUMIDITY) {
-    return [Math.floor(extrema.low / 5) * 5 - 5, Math.ceil(extrema.high / 5) * 5 + 5];
+    return [
+      Math.floor(extrema.low[metric] / 5) * 5 - 5,
+      Math.ceil(extrema.high[metric] / 5) * 5 + 5,
+    ];
   }
 
-  return [Math.floor(extrema.low - 1), Math.ceil(extrema.high + 1)];
+  return [Math.floor(extrema.low[metric] - 1), Math.ceil(extrema.high[metric] + 1)];
 };
 
-type LinearChartProps = {
+export type MeasurementPlotProps = {
   meterTheme: MeterTheme;
   metric: WeatherMetric;
   range: ChartRange;
-  sensor: Sensor;
-  measurements: Measurement[];
+  sensor: string;
+  extrema: RangeExtrema;
+  measurements: ChartMeasurement[];
 };
 
-export const LinearChart = ({
-  meterTheme,
-  metric,
-  range,
-  sensor,
+export const MeasurementPlot = ({
   measurements,
-}: LinearChartProps) => {
+  metric,
+  sensor,
+  range,
+  meterTheme,
+  extrema,
+}: MeasurementPlotProps) => {
   const [touchTooltipActive, setTouchTooltipActive] = React.useState<boolean | null>(null);
+  const [touchMeasurement, setTouchMeasurement] = React.useState<ChartMeasurement | null>(null);
 
-  const [touchMeasurement, setTouchMeasurement] = React.useState<ChartDatum | null>(null);
+  const handleTouchStart = () => {
+    setTouchMeasurement(null);
+    setTouchTooltipActive(true);
+  };
 
-  const chartData = React.useMemo<ChartDatum[]>(
-    () =>
-      measurements.map((measurement) => ({
-        ...measurement,
-        timestamp: Date.parse(measurement.measured_at),
-      })),
-    [measurements],
-  );
+  const handleTouchMove = ({ activeIndex }: MouseHandlerDataParam) => {
+    const measurement =
+      activeIndex === null || activeIndex === undefined
+        ? null
+        : (measurements[Number(activeIndex)] ?? null);
 
-  const extrema = React.useMemo(
-    () => getRangeExtrema({ measurements, metric }),
-    [measurements, metric],
-  );
+    setTouchMeasurement(measurement);
+  };
 
-  if (extrema === null) {
-    return (
-      <ChartCard metric={metric} extrema={null}>
-        <div className="grid h-[310px] place-items-center text-sm text-[#9bad9e]">
-          No measurements in this range.
-        </div>
-      </ChartCard>
-    );
-  }
+  const handleTouchEnd = () => {
+    setTouchMeasurement(null);
+    setTouchTooltipActive(false);
+  };
 
   return (
-    <ChartCard metric={metric} extrema={extrema}>
+    <>
       <div
-        className="mt-4 grid min-h-19 rounded-md border border-[#53675e] bg-[#10191b] px-3 py-2.5 text-xs sm:hidden"
+        className={`${touchReadoutAreaClass} grid rounded-md border border-[#53675e] bg-[#10191b] px-3 py-2.5 text-xs`}
         data-testid={`${sensor}-${metric}-touch-readout`}
       >
         {touchMeasurement === null ? (
@@ -96,29 +93,15 @@ export const LinearChart = ({
           <ChartReadout metric={metric} measurement={touchMeasurement} />
         )}
       </div>
-      <div className="mt-4 h-[380px] sm:mt-[18px]">
+      <div className={plotAreaClass}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
             aria-label={`Interactive ${chartMetricDetails[metric].label.toLowerCase()} chart for ${sensor} measurements in ${range.label.toLowerCase()}.`}
-            data={chartData}
+            data={measurements}
             margin={{ top: 20, right: 20, bottom: 50, left: 20 }}
-            onTouchEnd={() => {
-              setTouchMeasurement(null);
-              setTouchTooltipActive(false);
-            }}
-            onTouchMove={({ activeIndex }: MouseHandlerDataParam) => {
-              if (activeIndex === null || activeIndex === undefined) {
-                setTouchMeasurement(null);
-
-                return;
-              }
-
-              setTouchMeasurement(chartData[Number(activeIndex)] ?? null);
-            }}
-            onTouchStart={() => {
-              setTouchMeasurement(null);
-              setTouchTooltipActive(true);
-            }}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
           >
             <CartesianGrid stroke="#2b3a38" />
             <XAxis
@@ -163,82 +146,20 @@ export const LinearChart = ({
           </LineChart>
         </ResponsiveContainer>
       </div>
-    </ChartCard>
+    </>
   );
 };
-
-type ChartCardProps = {
-  metric: WeatherMetric;
-  extrema: RangeExtrema | null;
-  children: React.ReactNode;
-};
-
-const ChartCard = ({ metric, extrema, children }: ChartCardProps) => {
-  const details = chartMetricDetails[metric];
-
-  return (
-    <section className="rounded-2xl border border-[#2b3a38] bg-[#192524]/82 p-3 sm:p-[23px]">
-      <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto]">
-        <div>
-          <div className="text-[14px] font-semibold tracking-[-0.01em] text-[#9bad9e] capitalize">
-            {details.label}
-          </div>
-        </div>
-        <div className="grid grid-cols-[max-content_max-content] gap-4 sm:justify-end">
-          <Extrema
-            label="Low"
-            metric={metric}
-            value={extrema?.low ?? null}
-            measuredAt={extrema?.lowMeasuredAt ?? null}
-          />
-          <Extrema
-            label="High"
-            metric={metric}
-            value={extrema?.high ?? null}
-            measuredAt={extrema?.highMeasuredAt ?? null}
-          />
-        </div>
-      </div>
-      {children}
-    </section>
-  );
-};
-
-type ExtremaProps = {
-  label: string;
-  metric: WeatherMetric;
-  value: number | null;
-  measuredAt: string | null;
-};
-
-const Extrema = ({ label, metric, value, measuredAt }: ExtremaProps) => (
-  <div className="grid gap-[5px]">
-    <div className="flex items-baseline gap-1 whitespace-nowrap">
-      <span className="text-[14px] font-semibold tracking-[-0.01em] text-[#9bad9e] capitalize">
-        {label}
-      </span>
-      <b className="text-[15px] tracking-[-0.05em]" data-testid={`${label.toLowerCase()}-value`}>
-        {value === null ? '—' : formatMeasurementValue({ value, metric })}
-      </b>
-    </div>
-    {measuredAt !== null && (
-      <time className="text-[13px] whitespace-nowrap text-[#9bad9e]" dateTime={measuredAt}>
-        {formatChartTime(Date.parse(measuredAt)).join(' · ')}
-      </time>
-    )}
-  </div>
-);
 
 const isNumericLabel = (label: unknown): label is number => typeof label === 'number';
 
 type ChartTooltipProps = TooltipContentProps & {
   metric: WeatherMetric;
-  sensor: Sensor;
+  sensor: string;
 };
 
 const ChartTooltip = ({ active, label, metric, payload, sensor }: ChartTooltipProps) => {
-  // JUSTIFICATION: Recharts returns an entry from this chart's ChartDatum data array in the tooltip payload.
-  const measurement = payload[0]?.payload as ChartDatum | undefined;
+  // JUSTIFICATION: Recharts returns an entry from this chart's ChartMeasurement data array in the tooltip payload.
+  const measurement = payload[0]?.payload as ChartMeasurement | undefined;
 
   if (!active || measurement === undefined || !isNumericLabel(label)) {
     return null;
@@ -256,12 +177,12 @@ const ChartTooltip = ({ active, label, metric, payload, sensor }: ChartTooltipPr
 
 type ChartReadoutProps = {
   metric: WeatherMetric;
-  measurement: ChartDatum;
+  measurement: ChartMeasurement;
 };
 
 const ChartReadout = ({ metric, measurement }: ChartReadoutProps) => (
   <>
-    <div className="mb-2 text-xs text-[#9bad9e]">{formatMeasuredAt(measurement.measured_at)}</div>
+    <div className="mb-2 text-xs text-[#9bad9e]">{formatMeasuredAt(measurement.timestamp)}</div>
     <TooltipRow
       label={chartMetricDetails[metric].label}
       value={formatMeasurementValue({

@@ -2,8 +2,8 @@
 
 import type { Measurement } from '@wx/shared';
 
-import { HistoryChart } from '#components/weather-station/HistoryChart.tsx';
-import { RangeControls } from '#components/weather-station/RangeControls.tsx';
+import { RangeControls } from '#components/measurement-history/RangeControls.tsx';
+import { SensorHistorySection } from '#components/measurement-history/SensorHistorySection.tsx';
 import { deviceIconMap, environment } from '#environment.ts';
 import type { ChartRange } from '#utils/chart-ranges.ts';
 import { getMeterTheme } from '#utils/getMeterTheme.util.ts';
@@ -51,7 +51,7 @@ export const MeasurementHistory = ({
         <HistoryError message={error} />
       ) : (
         historyDevices.map(({ device, icon, meterTheme, measurements }) => (
-          <HistoryChart
+          <SensorHistorySection
             key={device.deviceName}
             icon={icon}
             isLoading={isLoading}
