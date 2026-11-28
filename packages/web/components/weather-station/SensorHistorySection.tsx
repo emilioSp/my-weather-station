@@ -7,10 +7,7 @@ import { FaArrowUp } from 'react-icons/fa6';
 
 import { IconButton } from '#components/primitives/IconButton.tsx';
 import { HistoryChart } from '#components/weather-station/HistoryChart.tsx';
-import {
-  plotAreaClass,
-  touchReadoutAreaClass,
-} from '#components/weather-station/MeasurementPlot.tsx';
+import { plotAreaClass, touchReadoutAreaClass } from '#components/weather-station/plot-layout.ts';
 import type { ChartRange } from '#utils/chart-ranges.ts';
 import { getHistorySectionId } from '#utils/getHistorySectionId.util.ts';
 import type { MeterTheme } from '#utils/getMeterTheme.util.ts';

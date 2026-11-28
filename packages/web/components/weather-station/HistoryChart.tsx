@@ -1,17 +1,26 @@
 // Show the measurement summary immediately and mount the interactive plot near the viewport.
 import * as React from 'react';
 
-import {
-  MeasurementPlot,
-  type MeasurementPlotProps,
-  plotAreaClass,
-  touchReadoutAreaClass,
-} from '#components/weather-station/MeasurementPlot.tsx';
+import type { MeasurementPlotProps } from '#components/weather-station/MeasurementPlot.tsx';
+import { plotAreaClass, touchReadoutAreaClass } from '#components/weather-station/plot-layout.ts';
 import { formatChartTime } from '#utils/formatChartTime.util.ts';
 import { formatMeasurementValue } from '#utils/formatMeasurementValue.util.ts';
 import { getRangeExtrema, type RangeExtrema } from '#utils/getRangeExtrema.util.ts';
 import type { ChartMeasurement } from '#utils/toChartMeasurement.util.ts';
 import { chartMetricDetails, type WeatherMetric } from '#utils/weather-metrics.ts';
+
+const MeasurementPlot = React.lazy(async () => {
+  const { MeasurementPlot } = await import('#components/weather-station/MeasurementPlot.tsx');
+
+  return { default: MeasurementPlot };
+});
+
+const plotPlaceholder = (
+  <>
+    <div className={touchReadoutAreaClass} />
+    <div className={plotAreaClass} />
+  </>
+);
 
 type HistoryChartProps = Omit<MeasurementPlotProps, 'extrema'>;
 
@@ -62,14 +71,9 @@ const DeferredPlot = (props: MeasurementPlotProps) => {
 
   return (
     <div ref={container}>
-      {ready ? (
-        <MeasurementPlot {...props} />
-      ) : (
-        <>
-          <div className={touchReadoutAreaClass} />
-          <div className={plotAreaClass} />
-        </>
-      )}
+      <React.Suspense fallback={plotPlaceholder}>
+        {ready ? <MeasurementPlot {...props} /> : plotPlaceholder}
+      </React.Suspense>
     </div>
   );
 };

@@ -12,6 +12,7 @@ import {
   YAxis,
 } from 'recharts';
 
+import { plotAreaClass, touchReadoutAreaClass } from '#components/weather-station/plot-layout.ts';
 import { type ChartRange } from '#utils/chart-ranges.ts';
 import { formatChartTime } from '#utils/formatChartTime.util.ts';
 import { formatMeasuredAt } from '#utils/formatMeasuredAt.util.ts';
@@ -21,10 +22,6 @@ import type { MeterTheme } from '#utils/getMeterTheme.util.ts';
 import type { RangeExtrema } from '#utils/getRangeExtrema.util.ts';
 import type { ChartMeasurement } from '#utils/toChartMeasurement.util.ts';
 import { WEATHER_METRICS, chartMetricDetails, type WeatherMetric } from '#utils/weather-metrics.ts';
-
-export const plotAreaClass = 'mt-4 h-[380px] sm:mt-[18px]';
-
-export const touchReadoutAreaClass = 'mt-4 min-h-19 sm:hidden';
 
 type GetYAxisDomainInput = {
   metric: WeatherMetric;
