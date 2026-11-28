@@ -1,108 +1,136 @@
-// Render HistoryChart when displaying the weather dashboard.
+// Show the measurement summary immediately and mount the interactive plot near the viewport.
+import * as React from 'react';
 
-import type { Measurement } from '@wx/shared';
-import type { IconType } from 'react-icons';
-import { FaArrowUp } from 'react-icons/fa6';
-
-import { IconButton } from '#components/primitives/IconButton.tsx';
-import { LinearChart } from '#components/weather-station/LinearChart.tsx';
 import {
+  MeasurementPlot,
+  type MeasurementPlotProps,
   plotAreaClass,
   touchReadoutAreaClass,
 } from '#components/weather-station/MeasurementPlot.tsx';
-import type { ChartRange } from '#utils/chart-ranges.ts';
-import { getHistorySectionId } from '#utils/getHistorySectionId.util.ts';
-import type { MeterTheme } from '#utils/getMeterTheme.util.ts';
-import { WEATHER_METRICS, type WeatherMetric } from '#utils/weather-metrics.ts';
+import { formatChartTime } from '#utils/formatChartTime.util.ts';
+import { formatMeasurementValue } from '#utils/formatMeasurementValue.util.ts';
+import { getRangeExtrema, type RangeExtrema } from '#utils/getRangeExtrema.util.ts';
+import { chartMetricDetails, type WeatherMetric } from '#utils/weather-metrics.ts';
 
-const chartMetrics: WeatherMetric[] = [
-  WEATHER_METRICS.TEMPERATURE,
-  WEATHER_METRICS.HUMIDITY,
-  WEATHER_METRICS.DEW_POINT,
-];
+type HistoryChartProps = Omit<MeasurementPlotProps, 'extrema'>;
 
-type HistoryChartProps = {
-  icon: IconType;
-  isLoading: boolean;
-  measurements: Measurement[];
-  meterTheme: MeterTheme;
-  range: ChartRange;
-  sensor: string;
+export const HistoryChart = (props: HistoryChartProps) => {
+  const { measurements, metric } = props;
+
+  const extrema = React.useMemo(
+    () => getRangeExtrema({ measurements, metric }),
+    [measurements, metric],
+  );
+
+  return (
+    <ChartCard metric={metric} extrema={extrema}>
+      {extrema === null ? (
+        <div className="grid h-[310px] place-items-center text-sm text-[#9bad9e]">
+          No measurements in this range.
+        </div>
+      ) : (
+        <DeferredPlot {...props} extrema={extrema} />
+      )}
+    </ChartCard>
+  );
 };
 
-const scrollToTop = () => {
-  window.scrollTo({ behavior: 'smooth', top: 0 });
+const DeferredPlot = (props: MeasurementPlotProps) => {
+  const container = React.useRef<HTMLDivElement>(null);
+  const [ready, setReady] = React.useState(false);
+
+  React.useEffect(() => {
+    const element = container.current;
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          setReady(true);
+        }
+      },
+      { rootMargin: '300px 0px' },
+    );
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={container}>
+      {ready ? (
+        <MeasurementPlot {...props} />
+      ) : (
+        <>
+          <div className={touchReadoutAreaClass} />
+          <div className={plotAreaClass} />
+        </>
+      )}
+    </div>
+  );
 };
 
-export const HistoryChart = ({
-  icon: Icon,
-  isLoading,
-  measurements,
-  meterTheme,
-  range,
-  sensor,
-}: HistoryChartProps) => (
-  <section
-    className="rounded-2xl border border-[#2b3a38] bg-[#15201f]"
-    id={getHistorySectionId(sensor)}
-  >
-    <div className="grid grid-cols-[1fr_auto] items-center gap-4 p-5 sm:p-[23px]">
-      <span className="meter-history-heading flex items-center gap-2 capitalize text-sm">
-        <span
-          aria-hidden="true"
-          className={`meter-indicator ${meterTheme.themeClassName}`}
-          data-testid={`${sensor}-history-indicator`}
-        />
-        <span>{sensor}</span>
-        <Icon
-          aria-hidden="true"
-          className="text-base text-[#eaf0e9]"
-          data-testid={`${sensor}-history-icon`}
-        />
+type ChartCardProps = {
+  metric: WeatherMetric;
+  extrema: RangeExtrema | null;
+  children: React.ReactNode;
+};
+
+const ChartCard = ({ metric, extrema, children }: ChartCardProps) => {
+  const details = chartMetricDetails[metric];
+
+  return (
+    <section className="rounded-2xl border border-[#2b3a38] bg-[#192524]/82 p-3 sm:p-[23px]">
+      <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto]">
+        <div>
+          <div className="text-[14px] font-semibold tracking-[-0.01em] text-[#9bad9e] capitalize">
+            {details.label}
+          </div>
+        </div>
+        <div className="grid grid-cols-[max-content_max-content] gap-4 sm:justify-end">
+          <Extrema
+            label="Low"
+            metric={metric}
+            value={extrema?.low ?? null}
+            measuredAt={extrema?.lowMeasuredAt ?? null}
+          />
+          <Extrema
+            label="High"
+            metric={metric}
+            value={extrema?.high ?? null}
+            measuredAt={extrema?.highMeasuredAt ?? null}
+          />
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+};
+
+type ExtremaProps = {
+  label: string;
+  metric: WeatherMetric;
+  value: number | null;
+  measuredAt: string | null;
+};
+
+const Extrema = ({ label, metric, value, measuredAt }: ExtremaProps) => (
+  <div className="grid gap-[5px]">
+    <div className="flex items-baseline gap-1 whitespace-nowrap">
+      <span className="text-[14px] font-semibold tracking-[-0.01em] text-[#9bad9e] capitalize">
+        {label}
       </span>
-      <IconButton
-        aria-label={`Scroll back to top for ${sensor}`}
-        className="text-[#9bad9e]"
-        title="Scroll back to top"
-        onClick={scrollToTop}
-      >
-        <FaArrowUp aria-hidden="true" className="size-5" />
-      </IconButton>
+      <b className="text-[15px] tracking-[-0.05em]" data-testid={`${label.toLowerCase()}-value`}>
+        {value === null ? '—' : formatMeasurementValue({ value, metric })}
+      </b>
     </div>
-    <div className="grid gap-4 px-3 pb-3 sm:px-[23px] sm:pb-[23px]">
-      {isLoading
-        ? chartMetrics.map((metric) => <ChartLoadingPlaceholder key={`${sensor}-${metric}`} />)
-        : chartMetrics.map((metric) => (
-            <LinearChart
-              key={`${sensor}-${metric}`}
-              meterTheme={meterTheme}
-              metric={metric}
-              range={range}
-              sensor={sensor}
-              measurements={measurements}
-            />
-          ))}
-    </div>
-  </section>
-);
-
-const ChartLoadingPlaceholder = () => (
-  <section
-    aria-busy="true"
-    aria-label="Loading chart"
-    className="rounded-2xl border border-[#2b3a38] bg-[#192524]/82 p-3 sm:p-[23px]"
-  >
-    <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto]">
-      <div className="grid gap-2">
-        <div className="h-3 w-24 animate-pulse rounded bg-[#30403a]" />
-        <div className="h-3 w-16 animate-pulse rounded bg-[#30403a]" />
-      </div>
-      <div className="grid grid-flow-col gap-3 sm:justify-end">
-        <div className="h-4 w-16 animate-pulse rounded bg-[#30403a]" />
-        <div className="h-4 w-16 animate-pulse rounded bg-[#30403a]" />
-      </div>
-    </div>
-    <div className={`${touchReadoutAreaClass} grid animate-pulse rounded-md bg-[#10191b]`} />
-    <div className={`${plotAreaClass} animate-pulse rounded-md bg-[#10191b]`} />
-  </section>
+    {measuredAt !== null && (
+      <time className="text-[13px] whitespace-nowrap text-[#9bad9e]" dateTime={measuredAt}>
+        {formatChartTime(Date.parse(measuredAt)).join(' · ')}
+      </time>
+    )}
+  </div>
 );
