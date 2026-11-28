@@ -6,6 +6,10 @@ import { FaArrowUp } from 'react-icons/fa6';
 
 import { IconButton } from '#components/primitives/IconButton.tsx';
 import { LinearChart } from '#components/weather-station/LinearChart.tsx';
+import {
+  plotAreaClass,
+  touchReadoutAreaClass,
+} from '#components/weather-station/MeasurementPlot.tsx';
 import type { ChartRange } from '#utils/chart-ranges.ts';
 import { getHistorySectionId } from '#utils/getHistorySectionId.util.ts';
 import type { MeterTheme } from '#utils/getMeterTheme.util.ts';
@@ -98,7 +102,7 @@ const ChartLoadingPlaceholder = () => (
         <div className="h-4 w-16 animate-pulse rounded bg-[#30403a]" />
       </div>
     </div>
-    <div className="mt-4 grid min-h-19 animate-pulse rounded-md bg-[#10191b] sm:hidden" />
-    <div className="mt-4 h-[380px] animate-pulse rounded-md bg-[#10191b] sm:mt-[18px]" />
+    <div className={`${touchReadoutAreaClass} grid animate-pulse rounded-md bg-[#10191b]`} />
+    <div className={`${plotAreaClass} animate-pulse rounded-md bg-[#10191b]`} />
   </section>
 );
