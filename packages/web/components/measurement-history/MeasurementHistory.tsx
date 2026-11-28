@@ -2,8 +2,8 @@
 
 import type { Measurement } from '@wx/shared';
 
-import { RangeControls } from '#components/weather-station/RangeControls.tsx';
-import { SensorHistorySection } from '#components/weather-station/SensorHistorySection.tsx';
+import { RangeControls } from '#components/measurement-history/RangeControls.tsx';
+import { SensorHistorySection } from '#components/measurement-history/SensorHistorySection.tsx';
 import { deviceIconMap, environment } from '#environment.ts';
 import type { ChartRange } from '#utils/chart-ranges.ts';
 import { getMeterTheme } from '#utils/getMeterTheme.util.ts';

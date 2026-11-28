@@ -2,8 +2,8 @@
 
 import { FaArrowsRotate, FaTemperatureHalf } from 'react-icons/fa6';
 
+import { WeatherStationClock } from '#components/dashboard/WeatherStationClock.tsx';
 import { IconButton } from '#components/primitives/IconButton.tsx';
-import { WeatherStationClock } from '#components/weather-station/WeatherStationClock.tsx';
 import { formatMeasuredAt } from '#utils/formatMeasuredAt.util.ts';
 
 type WeatherStationHeaderProps = {

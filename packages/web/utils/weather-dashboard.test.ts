@@ -5,13 +5,13 @@ import { readFileSync } from 'node:fs';
 import type { Measurement } from '@wx/shared';
 import { describe, expect, it } from 'vitest';
 
+import { getRangeExtrema } from '#components/measurement-history/utils/getRangeExtrema.util.ts';
+import { toChartMeasurement } from '#components/measurement-history/utils/toChartMeasurement.util.ts';
 import { formatChartTime } from '#utils/formatChartTime.util.ts';
 import { formatMeasuredAt } from '#utils/formatMeasuredAt.util.ts';
 import { formatMeasurementValue } from '#utils/formatMeasurementValue.util.ts';
 import { getLatestTimestamp } from '#utils/getLatestTimestamp.util.ts';
-import { getRangeExtrema } from '#utils/getRangeExtrema.util.ts';
 import { getSignalPercentage } from '#utils/getSignalPercentage.util.ts';
-import { toChartMeasurement } from '#utils/toChartMeasurement.util.ts';
 import { WEATHER_METRICS } from '#utils/weather-metrics.ts';
 
 type ExtremaFixture = {

@@ -1,10 +1,10 @@
 // Render WeatherStation when displaying the weather dashboard.
 
-import { CurrentReadings } from '#components/weather-station/CurrentReadings.tsx';
-import { MeasurementHistory } from '#components/weather-station/MeasurementHistory.tsx';
-import { WeatherStationError } from '#components/weather-station/WeatherStationError.tsx';
-import { WeatherStationHeader } from '#components/weather-station/WeatherStationHeader.tsx';
-import { WeatherStationLoading } from '#components/weather-station/WeatherStationLoading.tsx';
+import { CurrentReadings } from '#components/current-readings/CurrentReadings.tsx';
+import { WeatherStationError } from '#components/dashboard/WeatherStationError.tsx';
+import { WeatherStationHeader } from '#components/dashboard/WeatherStationHeader.tsx';
+import { WeatherStationLoading } from '#components/dashboard/WeatherStationLoading.tsx';
+import { MeasurementHistory } from '#components/measurement-history/MeasurementHistory.tsx';
 import { useWeatherStation } from '#hooks/useWeatherStation.ts';
 
 export const WeatherStation = () => {

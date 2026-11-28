@@ -1,5 +1,5 @@
 // Select metric extrema and earliest tied dates for dashboard history charts.
-import type { ChartMeasurement } from '#utils/toChartMeasurement.util.ts';
+import type { ChartMeasurement } from '#components/measurement-history/utils/toChartMeasurement.util.ts';
 import type { WeatherMetric } from '#utils/weather-metrics.ts';
 
 export type RangeExtrema = {

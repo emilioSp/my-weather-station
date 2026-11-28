@@ -1,16 +1,22 @@
 // Show the measurement summary immediately and mount the interactive plot near the viewport.
 import * as React from 'react';
 
-import type { MeasurementPlotProps } from '#components/weather-station/MeasurementPlot.tsx';
-import { plotAreaClass, touchReadoutAreaClass } from '#components/weather-station/plot-layout.ts';
+import type { MeasurementPlotProps } from '#components/measurement-history/MeasurementPlot.tsx';
+import {
+  plotAreaClass,
+  touchReadoutAreaClass,
+} from '#components/measurement-history/plot-layout.ts';
+import {
+  getRangeExtrema,
+  type RangeExtrema,
+} from '#components/measurement-history/utils/getRangeExtrema.util.ts';
+import type { ChartMeasurement } from '#components/measurement-history/utils/toChartMeasurement.util.ts';
 import { formatChartTime } from '#utils/formatChartTime.util.ts';
 import { formatMeasurementValue } from '#utils/formatMeasurementValue.util.ts';
-import { getRangeExtrema, type RangeExtrema } from '#utils/getRangeExtrema.util.ts';
-import type { ChartMeasurement } from '#utils/toChartMeasurement.util.ts';
 import { chartMetricDetails, type WeatherMetric } from '#utils/weather-metrics.ts';
 
 const MeasurementPlot = React.lazy(async () => {
-  const { MeasurementPlot } = await import('#components/weather-station/MeasurementPlot.tsx');
+  const { MeasurementPlot } = await import('#components/measurement-history/MeasurementPlot.tsx');
 
   return { default: MeasurementPlot };
 });

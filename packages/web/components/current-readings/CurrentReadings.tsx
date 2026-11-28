@@ -2,7 +2,7 @@
 
 import type { Measurement } from '@wx/shared';
 
-import { WeatherCard } from '#components/weather-station/WeatherCard.tsx';
+import { WeatherCard } from '#components/current-readings/WeatherCard.tsx';
 import { deviceIconMap, environment } from '#environment.ts';
 
 type CurrentReadingsProps = {

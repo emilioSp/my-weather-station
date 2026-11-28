@@ -5,13 +5,16 @@ import * as React from 'react';
 import type { IconType } from 'react-icons';
 import { FaArrowUp } from 'react-icons/fa6';
 
+import { HistoryChart } from '#components/measurement-history/HistoryChart.tsx';
+import {
+  plotAreaClass,
+  touchReadoutAreaClass,
+} from '#components/measurement-history/plot-layout.ts';
+import { toChartMeasurement } from '#components/measurement-history/utils/toChartMeasurement.util.ts';
 import { IconButton } from '#components/primitives/IconButton.tsx';
-import { HistoryChart } from '#components/weather-station/HistoryChart.tsx';
-import { plotAreaClass, touchReadoutAreaClass } from '#components/weather-station/plot-layout.ts';
 import type { ChartRange } from '#utils/chart-ranges.ts';
 import { getHistorySectionId } from '#utils/getHistorySectionId.util.ts';
 import type { MeterTheme } from '#utils/getMeterTheme.util.ts';
-import { toChartMeasurement } from '#utils/toChartMeasurement.util.ts';
 import { WEATHER_METRICS, type WeatherMetric } from '#utils/weather-metrics.ts';
 
 const chartMetrics: WeatherMetric[] = [

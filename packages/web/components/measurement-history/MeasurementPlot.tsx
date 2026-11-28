@@ -12,15 +12,18 @@ import {
   YAxis,
 } from 'recharts';
 
-import { plotAreaClass, touchReadoutAreaClass } from '#components/weather-station/plot-layout.ts';
+import {
+  plotAreaClass,
+  touchReadoutAreaClass,
+} from '#components/measurement-history/plot-layout.ts';
+import type { RangeExtrema } from '#components/measurement-history/utils/getRangeExtrema.util.ts';
+import type { ChartMeasurement } from '#components/measurement-history/utils/toChartMeasurement.util.ts';
 import { type ChartRange } from '#utils/chart-ranges.ts';
 import { formatChartTime } from '#utils/formatChartTime.util.ts';
 import { formatMeasuredAt } from '#utils/formatMeasuredAt.util.ts';
 import { formatMeasurementValue } from '#utils/formatMeasurementValue.util.ts';
 import { formatTemperature } from '#utils/formatTemperature.util.ts';
 import type { MeterTheme } from '#utils/getMeterTheme.util.ts';
-import type { RangeExtrema } from '#utils/getRangeExtrema.util.ts';
-import type { ChartMeasurement } from '#utils/toChartMeasurement.util.ts';
 import { WEATHER_METRICS, chartMetricDetails, type WeatherMetric } from '#utils/weather-metrics.ts';
 
 type GetYAxisDomainInput = {
@@ -57,7 +60,6 @@ export const MeasurementPlot = ({
   extrema,
 }: MeasurementPlotProps) => {
   const [touchTooltipActive, setTouchTooltipActive] = React.useState<boolean | null>(null);
-
   const [touchMeasurement, setTouchMeasurement] = React.useState<ChartMeasurement | null>(null);
 
   const handleTouchStart = () => {

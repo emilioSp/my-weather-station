@@ -17,5 +17,5 @@ The dashboard displays three meter cards in one row at 1024×714, with always-vi
 The default history range is three days. Documentation and visual snapshots use the touchscreen's target resolution.
 
 The owner confirmed completion. See the [responsive styles](../../packages/web/styles.css),
-[sensor history section](../../packages/web/components/weather-station/SensorHistorySection.tsx),
-[reading cards](../../packages/web/components/weather-station/WeatherCard.tsx), and [visual tests](../../packages/web/tests/visual/dashboard.visual.spec.ts).
+[sensor history section](../../packages/web/components/measurement-history/SensorHistorySection.tsx),
+[reading cards](../../packages/web/components/current-readings/WeatherCard.tsx), and [visual tests](../../packages/web/tests/visual/dashboard.visual.spec.ts).
