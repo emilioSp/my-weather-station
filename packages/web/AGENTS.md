@@ -30,7 +30,6 @@ main.tsx
 - Do not use XPath locators. Use `data-testid` attributes instead.
 - Assert user-visible results, not loading indicators alone.
 - Do not use fixed waits. Wait for an expected UI value or state.
-- Keep scenario data in `tests/fixtures/` and browser test support in `tests/utils/`.
 
 ### Visual
 
@@ -61,11 +60,7 @@ main.tsx
 
 ## Styling and responsive layout
 
-- Use Tailwind utility classes.
-- Put small, reusable UI components in `components/primitives/`. Do not use `@apply`.
-- Avoid inline `style` properties unless values are dynamic.
-- Do not use CSS-in-JS.
-- Prefer CSS Grid over CSS Flex.
+- This workspace uses Tailwind CSS.
 - Use these target resolutions:
   - Desktop: 1280 × 700
   - Tablet: 1024 × 714
@@ -73,56 +68,8 @@ main.tsx
 - As the viewport becomes smaller, elements may only stack or hide. Keep the same DOM structure for all resolutions and users.
 - Use `react-icons` for icons.
 
-## Folder structure rules
+## Folder structure
 
-### `views`
-
-Contains page components.
-
-A view defines page layout and page flow.  
-A view uses components and hooks.  
-Keep a view small and easy to read.
-
-### `components/<feature>`
-
-Contains components for one feature.
-
-A feature component shows one page section or completes one feature task.  
-It can use application data and feature terms.
-
-### `components/primitives`
-
-Contains small general UI components.
-
-A primitive must not use feature terms, application data, or business rules.  
-Examples are `Accordion`, `IconButton`, and `ProgressBar`.
-
-### `hooks`
-
-Contains hooks.
-
-A hook manages related state, data loading, and user actions.  
-Use a hook when it makes a view or component easier to read.
-
-### `utils`
-
-Folder used to store utility modules.
-
-```text
-main.tsx
-index.html
-components/
-  primitives/
-    Accordion.tsx
-    IconButton.tsx
-    ProgressBar.tsx
-  <feature>/
-    FeatureCard.tsx
-    FeatureChart.tsx
-hooks/
-  useFeature.ts
-views/
-  FeatureView.tsx
-utils/
-  convertSomethingIntoSomethingElse.util.ts
-```
+- Put pages in `views/` and feature components in `components/<feature>/`.
+- Reserve `components/primitives/` for reusable UI components that do not depend on the weather domain.
+- Keep feature-specific hooks and utilities with the feature. Use the workspace-level `hooks/` and `utils/` for code shared across features.
