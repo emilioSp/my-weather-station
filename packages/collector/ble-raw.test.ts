@@ -1,21 +1,19 @@
 // Verify diagnostic scanning and adapter failures without requiring BLE hardware.
+import { EventEmitter } from 'node:events';
+
 import type { AdapterState } from '@stoprocent/noble';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { repeatedAdvertisement } from '#tests/fixtures/ble/repeated-advertisement.ts';
 
-const noble = await vi.hoisted(async () => {
-  const { EventEmitter } = await import('node:events');
-
-  return Object.assign(new EventEmitter(), {
-    // JUSTIFICATION: Tests change this mock to other valid Noble adapter states after initialization.
-    state: 'poweredOn' as AdapterState,
-    startScanningAsync: vi.fn<() => Promise<void>>(),
-    stopScanningAsync: vi.fn<() => Promise<void>>(),
-  });
+const noble = Object.assign(new EventEmitter(), {
+  // JUSTIFICATION: Tests change this mock to other valid Noble adapter states after initialization.
+  state: 'poweredOn' as AdapterState,
+  startScanningAsync: vi.fn<() => Promise<void>>(),
+  stopScanningAsync: vi.fn<() => Promise<void>>(),
 });
 
-const delay = vi.hoisted(() => vi.fn<(milliseconds: number) => Promise<void>>());
+const delay = vi.fn<(milliseconds: number) => Promise<void>>();
 
 vi.mock('@stoprocent/noble', () => ({ default: noble }));
 
