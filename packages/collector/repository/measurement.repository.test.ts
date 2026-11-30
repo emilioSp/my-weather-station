@@ -1,22 +1,24 @@
 // Verify stored measurement rows against PostgreSQL during collector integration checks.
 
 import { METER_TYPES } from '@wx/shared';
-import { describe, expect, it, vi } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 
 vi.hoisted(() => {
-  Object.assign(process.env, {
-    POSTGRES_HOST: '127.0.0.1',
-    POSTGRES_PORT: '54322',
-    POSTGRES_DB: 'postgres',
-    POSTGRES_USER: 'postgres',
-    POSTGRES_PASSWORD: 'postgres',
-  });
+  vi.stubEnv('POSTGRES_HOST', '127.0.0.1');
+  vi.stubEnv('POSTGRES_PORT', '54322');
+  vi.stubEnv('POSTGRES_DB', 'postgres');
+  vi.stubEnv('POSTGRES_USER', 'postgres');
+  vi.stubEnv('POSTGRES_PASSWORD', 'postgres');
 });
 
 import database from '@wx/shared/db.ts';
 
 import { storeMeasurement } from '#repository/measurement.repository.ts';
 import { setupDatabaseTest } from '#tests/setup-db.ts';
+
+afterAll(() => {
+  vi.unstubAllEnvs();
+});
 
 describe('storeMeasurement', () => {
   it('given a complete measurement when storing it then persists snake-case columns and returns the same snake-case row', async () => {

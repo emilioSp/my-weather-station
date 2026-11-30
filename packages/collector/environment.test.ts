@@ -1,15 +1,17 @@
 // Verify device name validation and trimming during collector configuration checks.
 
 import { METER_TYPES } from '@wx/shared';
-import { describe, expect, it, vi } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 
 vi.hoisted(() => {
-  Object.assign(process.env, {
-    DEVICES: '[{"type":"indoor","deviceId":"test","deviceName":"test meter"}]',
-  });
+  vi.stubEnv('DEVICES', '[{"type":"indoor","deviceId":"test","deviceName":"test meter"}]');
 });
 
 import { environmentSchema } from '#environment.ts';
+
+afterAll(() => {
+  vi.unstubAllEnvs();
+});
 
 const environmentInput = (devices: unknown[]) => ({ DEVICES: JSON.stringify(devices) });
 

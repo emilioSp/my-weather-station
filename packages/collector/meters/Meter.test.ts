@@ -1,16 +1,14 @@
 // Verify meter decoding and factory rejection with controlled sensor advertisements.
 import { METER_TYPES } from '@wx/shared';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.hoisted(() => {
-  Object.assign(process.env, {
-    DEVICES: '[{"type":"indoor","deviceId":"test","deviceName":"test meter"}]',
-    POSTGRES_HOST: '127.0.0.1',
-    POSTGRES_PORT: '54322',
-    POSTGRES_DB: 'postgres',
-    POSTGRES_USER: 'postgres',
-    POSTGRES_PASSWORD: 'postgres',
-  });
+  vi.stubEnv('DEVICES', '[{"type":"indoor","deviceId":"test","deviceName":"test meter"}]');
+  vi.stubEnv('POSTGRES_HOST', '127.0.0.1');
+  vi.stubEnv('POSTGRES_PORT', '54322');
+  vi.stubEnv('POSTGRES_DB', 'postgres');
+  vi.stubEnv('POSTGRES_USER', 'postgres');
+  vi.stubEnv('POSTGRES_PASSWORD', 'postgres');
 });
 
 import database from '@wx/shared/db.ts';
@@ -29,6 +27,10 @@ const sensor = vi.hoisted(() => ({
 }));
 
 vi.mock('#api/sensor.api.ts', () => sensor);
+
+afterAll(() => {
+  vi.unstubAllEnvs();
+});
 
 afterEach(() => {
   sensor.getAdvertisement.mockReset();

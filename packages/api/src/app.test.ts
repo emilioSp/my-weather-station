@@ -1,6 +1,7 @@
 // Verify cross-origin responses when the production rate limiter rejects requests.
 import { afterAll, expect, it, vi } from 'vitest';
 
+// stubEnv to test the rate limiter in production mode.
 vi.hoisted(() => vi.stubEnv('NODE_ENV', 'production'));
 
 import { app } from '#app';
