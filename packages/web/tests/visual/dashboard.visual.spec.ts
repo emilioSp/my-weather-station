@@ -61,7 +61,7 @@ for (const viewport of [
   { label: 'smartphone', width: 390, height: 844 },
 ]) {
   test(
-    `given fixed readings at ${viewport.label} size when viewing the dashboard then matches the reference screenshot`,
+    `GIVEN fixed readings at ${viewport.label} size WHEN viewing the dashboard THEN matches the reference screenshot`,
     { tag: '@visual' },
     async ({ page }) => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });

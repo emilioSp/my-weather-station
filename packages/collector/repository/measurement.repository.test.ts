@@ -21,7 +21,7 @@ afterAll(() => {
 });
 
 describe('storeMeasurement', () => {
-  it('given a complete measurement when storing it then persists snake-case columns and returns the same snake-case row', async () => {
+  it('GIVEN a complete measurement WHEN storing it THEN persists snake-case columns and returns the same snake-case row', async () => {
     await setupDatabaseTest();
 
     const measurement = await storeMeasurement({

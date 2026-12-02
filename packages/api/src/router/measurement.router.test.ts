@@ -42,7 +42,7 @@ afterAll(async () => {
   await database.close();
 });
 
-it('given readings for four devices when three are requested then only their latest readings are returned by name', async () => {
+it('GIVEN readings for four devices WHEN three are requested THEN only their latest readings are returned by name', async () => {
   await insertIsolatedReadings([
     { device_name: 'kitchen', measured_at: '2026-01-02T09:00:00Z', temperature: 18 },
     { device_name: 'kitchen', measured_at: '2026-01-02T10:00:00Z', temperature: 20 },
@@ -89,7 +89,7 @@ it.each([
   { scenario: 'a different case', name: 'Kitchen' },
   { scenario: 'a trailing space', name: 'kitchen ' },
 ])(
-  'given a kitchen reading when requesting kitchen alongside $scenario then the unmatched key is null',
+  'GIVEN a kitchen reading WHEN requesting kitchen alongside $scenario THEN the unmatched key is null',
   async ({ name }) => {
     await insertIsolatedReadings([
       { device_name: 'kitchen', measured_at: '2026-01-02T09:00:00Z', temperature: 18 },
@@ -115,7 +115,7 @@ it.each([
     scenario: 'four device names',
     query: '?device_names=kitchen&device_names=garden&device_names=office&device_names=garage',
   },
-])('given $scenario when latest is requested then the response is 400', async ({ query }) => {
+])('GIVEN $scenario WHEN latest is requested THEN the response is 400', async ({ query }) => {
   const response = await app.request(`/get-latest-measure${query}`);
 
   expect(response.status).toBe(400);
@@ -131,7 +131,7 @@ it.each([
     query: 'start_date=2026-01-02T11:00:00%2B02:00&end_date=2026-01-02T05:00:00-05:00',
   },
 ])(
-  'given readings at, inside and outside the bounds when history is requested with $scenario then it groups and sorts only the included readings',
+  'GIVEN readings at, inside and outside the bounds WHEN history is requested with $scenario THEN it groups and sorts only the included readings',
   async ({ query }) => {
     await insertIsolatedReadings([
       { device_name: 'kitchen', measured_at: '2026-01-02T08:59:00Z', temperature: 18 },
@@ -165,7 +165,7 @@ it.each([
   },
 );
 
-it('given readings just outside fractional bounds when history is requested then only the reading between them is returned', async () => {
+it('GIVEN readings just outside fractional bounds WHEN history is requested THEN only the reading between them is returned', async () => {
   await insertIsolatedReadings([
     { device_name: 'kitchen', measured_at: '2026-01-02T09:00:00Z', temperature: 18 },
     { device_name: 'kitchen', measured_at: '2026-01-02T09:30:00Z', temperature: 19 },
@@ -182,7 +182,7 @@ it('given readings just outside fractional bounds when history is requested then
   });
 });
 
-it('given a reading outside the range when history is requested then the response is 200 with an empty object', async () => {
+it('GIVEN a reading outside the range WHEN history is requested THEN the response is 200 with an empty object', async () => {
   await insertIsolatedReadings([
     { device_name: 'kitchen', measured_at: '2026-01-03T09:00:00Z', temperature: 18 },
   ]);
@@ -203,7 +203,7 @@ it.each([
     scenario: 'a start after the end',
     query: 'start_date=2026-01-02T10:00:00Z&end_date=2026-01-02T09:00:00Z',
   },
-])('given $scenario when history is requested then the response is 400', async ({ query }) => {
+])('GIVEN $scenario WHEN history is requested THEN the response is 400', async ({ query }) => {
   const response = await app.request(`/get-chart-history?${query}`);
 
   expect(response.status).toBe(400);
@@ -216,7 +216,7 @@ it.each([
     query: 'start_date=2026-01-02T09:00:00Z&end_date=2026-01-02T11:00:00Z',
   },
 ])(
-  'given readings before, at and after now when history is requested $scenario then it includes only readings through now',
+  'GIVEN readings before, at and after now WHEN history is requested $scenario THEN it includes only readings through now',
   async ({ query }) => {
     await insertIsolatedReadings([
       { device_name: 'kitchen', measured_at: '2026-01-02T09:00:00Z', temperature: 18 },
@@ -241,7 +241,7 @@ it.each([
   },
 );
 
-it('given readings at the 31-day cutoff and just before it when history is requested for a longer past range then it returns only the last 31 days', async () => {
+it('GIVEN readings at the 31-day cutoff and just before it WHEN history is requested for a longer past range THEN it returns only the last 31 days', async () => {
   await insertIsolatedReadings([
     { device_name: 'kitchen', measured_at: '2026-04-30T23:59:00Z', temperature: 18 },
     { device_name: 'kitchen', measured_at: '2026-05-01T00:00:00Z', temperature: 20 },

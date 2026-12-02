@@ -13,7 +13,7 @@ import {
 } from '#tests/utils/dashboard-scenario.ts';
 import { test } from '#tests/utils/test.ts';
 
-test(`given pending initial requests when ticks pass before history succeeds then skips busy ticks and disables refresh until completion`, async ({
+test(`GIVEN pending initial requests WHEN ticks pass before history succeeds THEN skips busy ticks and disables refresh until completion`, async ({
   page,
 }) => {
   const scenario = new DashboardScenario(page);
@@ -90,7 +90,7 @@ test(`given pending initial requests when ticks pass before history succeeds the
   await scenario.assertRefreshCount(refreshCount + 1);
 });
 
-test(`given pending manual requests when ticks pass before history succeeds then skips busy ticks and disables refresh until completion`, async ({
+test(`GIVEN pending manual requests WHEN ticks pass before history succeeds THEN skips busy ticks and disables refresh until completion`, async ({
   page,
 }) => {
   const scenario = new DashboardScenario(page);
@@ -183,7 +183,7 @@ test(`given pending manual requests when ticks pass before history succeeds then
   await scenario.assertRefreshCount(refreshCount + 1);
 });
 
-test(`given pending automatic requests when ticks pass before history fails then skips busy ticks and disables refresh until completion`, async ({
+test(`GIVEN pending automatic requests WHEN ticks pass before history fails THEN skips busy ticks and disables refresh until completion`, async ({
   page,
 }) => {
   const scenario = new DashboardScenario(page);

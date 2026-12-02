@@ -37,7 +37,7 @@ afterEach(() => {
 });
 
 describe('meters', () => {
-  it('given a complete indoor advertisement when reading the meter then returns decoded values and persists the device name', async () => {
+  it('GIVEN a complete indoor advertisement WHEN reading the meter THEN returns decoded values and persists the device name', async () => {
     await setupDatabaseTest();
 
     sensor.getAdvertisement.mockResolvedValue(indoorReading.advertisement);
@@ -59,7 +59,7 @@ describe('meters', () => {
     });
   });
 
-  it('given no advertisement followed by a complete advertisement when reading the meter then retries and stores the complete reading', async () => {
+  it('GIVEN no advertisement followed by a complete advertisement WHEN reading the meter THEN retries and stores the complete reading', async () => {
     await setupDatabaseTest();
 
     sensor.getAdvertisement
@@ -80,7 +80,7 @@ describe('meters', () => {
     ).toEqual([{ id: measurement.id }]);
   });
 
-  it('given separate outdoor advertisements when reading the meter then combines temperature humidity and battery values', async () => {
+  it('GIVEN separate outdoor advertisements WHEN reading the meter THEN combines temperature humidity and battery values', async () => {
     await setupDatabaseTest();
 
     sensor.getAdvertisement
@@ -97,7 +97,7 @@ describe('meters', () => {
     });
   });
 
-  it('given incomplete indoor advertisements when reading the meter then throws NoCompleteReadingError after eight attempts', async () => {
+  it('GIVEN incomplete indoor advertisements WHEN reading the meter THEN throws NoCompleteReadingError after eight attempts', async () => {
     await setupDatabaseTest();
 
     sensor.getAdvertisement.mockResolvedValue(incompleteIndoorReading.advertisement);
@@ -111,20 +111,20 @@ describe('meters', () => {
     { label: 'indoor', meter: indoorReading.meter, strategy: IndoorMeter },
     { label: 'outdoor', meter: outdoorReading.meter, strategy: OutdoorMeter },
   ])(
-    'given an $label meter when creating its strategy then returns the matching strategy',
+    'GIVEN an $label meter WHEN creating its strategy THEN returns the matching strategy',
     ({ meter, strategy }) => {
       expect(createMeter(meter)).toBeInstanceOf(strategy);
     },
   );
 
-  it('given an unknown meter type when creating its strategy then rejects the unknown type', () => {
+  it('GIVEN an unknown meter type WHEN creating its strategy THEN rejects the unknown type', () => {
     expect(() =>
       // JUSTIFICATION: Deliberately pass an invalid runtime type to test factory rejection.
       createMeter({ ...indoorReading.meter, type: 'unknown' as typeof METER_TYPES.INDOOR }),
     ).toThrow('Unknown meter type unknown');
   });
 
-  it('given a configured indoor meter when reading its configuration then returns that configuration', () => {
+  it('GIVEN a configured indoor meter WHEN reading its configuration THEN returns that configuration', () => {
     expect(new IndoorMeter(indoorReading.meter).getMeter()).toEqual(indoorReading.meter);
   });
 });

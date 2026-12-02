@@ -14,7 +14,7 @@ it.each([
   { endpoint: '/get-latest-measure', limit: 15 },
   { endpoint: '/get-chart-history', limit: 5 },
 ])(
-  'given a browser at the quota for $endpoint when another request arrives then it can read the 429',
+  'GIVEN a browser at the quota for $endpoint WHEN another request arrives THEN it can read the 429',
   async ({ endpoint, limit }) => {
     // Supply the client IP that the Node adapter would expose. Missing query parameters
     // exercise the rate limit before validation without using the database.

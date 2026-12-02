@@ -27,11 +27,11 @@ type TemperaturePair = {
 };
 
 describe('weather dashboard utilities', () => {
-  it('given a UTC timestamp when formatting a measurement then returns Rome time including seconds', () => {
+  it('GIVEN a UTC timestamp WHEN formatting a measurement THEN returns Rome time including seconds', () => {
     expect(formatMeasuredAt(Date.parse('2026-01-01T12:34:56Z'))).toBe('01 Jan · 13:34:56');
   });
 
-  it('given a UTC timestamp when formatting a chart label then returns the Rome date and minute', () => {
+  it('GIVEN a UTC timestamp WHEN formatting a chart label THEN returns the Rome date and minute', () => {
     expect(formatChartTime(Date.parse('2026-01-01T12:34:56Z'))).toEqual(['01 Jan', '13:34']);
   });
 
@@ -39,7 +39,7 @@ describe('weather dashboard utilities', () => {
     { label: 'humidity', value: 50.4, metric: WEATHER_METRICS.HUMIDITY, expected: '50%' },
     { label: 'temperature', value: 20, metric: WEATHER_METRICS.TEMPERATURE, expected: '20.0°C' },
   ])(
-    'given a $label value when formatting it then returns $expected',
+    'GIVEN a $label value WHEN formatting it THEN returns $expected',
     ({ value, metric, expected }) => {
       expect(formatMeasurementValue({ value, metric })).toBe(expected);
     },
@@ -71,16 +71,16 @@ describe('weather dashboard utilities', () => {
       time: '02:35',
     },
   ])('Rome formatting: $label', ({ label, measuredAt, date, time }) => {
-    it(`given ${label} when formatting a measurement then shows the Rome date and time with seconds`, () => {
+    it(`GIVEN ${label} WHEN formatting a measurement THEN shows the Rome date and time with seconds`, () => {
       expect(formatMeasuredAt(Date.parse(measuredAt))).toBe(`${date} · ${time}:59`);
     });
 
-    it(`given ${label} when formatting a chart label then shows the Rome date and minute`, () => {
+    it(`GIVEN ${label} WHEN formatting a chart label THEN shows the Rome date and minute`, () => {
       expect(formatChartTime(Date.parse(measuredAt))).toEqual([date, time]);
     });
   });
 
-  it('given unordered readings when finding the latest timestamp then returns 2 January at 06:00 UTC', () => {
+  it('GIVEN unordered readings WHEN finding the latest timestamp THEN returns 2 January at 06:00 UTC', () => {
     const { oldest, older, newer, newest }: ExtremaFixture = JSON.parse(
       readFileSync(
         new URL('../tests/fixtures/dashboard/unsorted-extrema.json', import.meta.url),
@@ -93,15 +93,15 @@ describe('weather dashboard utilities', () => {
     );
   });
 
-  it('given no readings when finding the latest timestamp then returns null', () => {
+  it('GIVEN no readings WHEN finding the latest timestamp THEN returns null', () => {
     expect(getLatestTimestamp([])).toBeNull();
   });
 
-  it('given no readings when finding temperature extrema then returns null', () => {
+  it('GIVEN no readings WHEN finding temperature extrema THEN returns null', () => {
     expect(getRangeExtrema({ measurements: [], metric: WEATHER_METRICS.TEMPERATURE })).toBeNull();
   });
 
-  it('given unordered temperature readings with tied extremes when finding extrema then returns the earliest low and high dates', () => {
+  it('GIVEN unordered temperature readings with tied extremes WHEN finding extrema THEN returns the earliest low and high dates', () => {
     const { oldest, older, newer, newest }: ExtremaFixture = JSON.parse(
       readFileSync(
         new URL('../tests/fixtures/dashboard/unsorted-extrema.json', import.meta.url),
@@ -120,7 +120,7 @@ describe('weather dashboard utilities', () => {
     });
   });
 
-  it('given close temperatures when finding extrema then compares unrounded values', () => {
+  it('GIVEN close temperatures WHEN finding extrema THEN compares unrounded values', () => {
     const { earlier, later }: TemperaturePair = JSON.parse(
       readFileSync(
         new URL('../tests/fixtures/dashboard/close-temperatures.json', import.meta.url),
@@ -144,7 +144,7 @@ describe('weather dashboard utilities', () => {
     { label: 'humidity', metric: WEATHER_METRICS.HUMIDITY, low: 40, high: 70 },
     { label: 'dew point', metric: WEATHER_METRICS.DEW_POINT, low: 8, high: 12 },
   ])(
-    'given unordered tied $label readings when finding extrema then selects the earliest low and high dates',
+    'GIVEN unordered tied $label readings WHEN finding extrema THEN selects the earliest low and high dates',
     ({ metric, low, high }) => {
       const measurements: Measurement[] = JSON.parse(
         readFileSync(
@@ -167,7 +167,7 @@ describe('weather dashboard utilities', () => {
     { label: 'medium', signal: -75, expected: 50 },
     { label: 'strong', signal: -10, expected: 100 },
   ])(
-    'given a $label signal when calculating its percentage then returns $expected percent',
+    'GIVEN a $label signal WHEN calculating its percentage THEN returns $expected percent',
     ({ signal, expected }) => {
       expect(getSignalPercentage(signal)).toBe(expected);
     },

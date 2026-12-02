@@ -16,7 +16,7 @@ afterAll(() => {
 const environmentInput = (devices: unknown[]) => ({ DEVICES: JSON.stringify(devices) });
 
 describe('environment', () => {
-  it('given named devices with surrounding spaces when parsing configuration then trims device names', () => {
+  it('GIVEN named devices with surrounding spaces WHEN parsing configuration THEN trims device names', () => {
     const result = environmentSchema.parse(
       environmentInput([
         { type: METER_TYPES.INDOOR, deviceId: 'indoor-device', deviceName: ' Kitchen ' },
@@ -27,7 +27,7 @@ describe('environment', () => {
     expect(result.DEVICES.map(({ deviceName }) => deviceName)).toEqual(['Kitchen', 'Garden']);
   });
 
-  it('given a blank device name when parsing configuration then rejects it', () => {
+  it('GIVEN a blank device name WHEN parsing configuration THEN rejects it', () => {
     expect(
       environmentSchema.safeParse(
         environmentInput([
@@ -37,7 +37,7 @@ describe('environment', () => {
     ).toBe(false);
   });
 
-  it('given duplicate device names when parsing configuration then rejects them', () => {
+  it('GIVEN duplicate device names WHEN parsing configuration THEN rejects them', () => {
     expect(
       environmentSchema.safeParse(
         environmentInput([

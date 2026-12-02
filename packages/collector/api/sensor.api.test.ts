@@ -48,7 +48,7 @@ afterEach(() => {
 });
 
 describe('getAdvertisement', () => {
-  it('given matching and unrelated peripherals when scanning then returns the matching advertisement and stops scanning', async () => {
+  it('GIVEN matching and unrelated peripherals WHEN scanning THEN returns the matching advertisement and stops scanning', async () => {
     noble.waitForPoweredOnAsync.mockResolvedValue(undefined);
     noble.startScanningAsync.mockResolvedValue(undefined);
     noble.stopScanningAsync.mockResolvedValue(undefined);
@@ -67,7 +67,7 @@ describe('getAdvertisement', () => {
     expect(noble.stopScanningAsync).toHaveBeenCalledOnce();
   });
 
-  it('given no matching peripheral when scanning times out then returns null and stops scanning', async () => {
+  it('GIVEN no matching peripheral WHEN scanning times out THEN returns null and stops scanning', async () => {
     noble.waitForPoweredOnAsync.mockResolvedValue(undefined);
     noble.startScanningAsync.mockResolvedValue(undefined);
     noble.stopScanningAsync.mockResolvedValue(undefined);
@@ -75,7 +75,7 @@ describe('getAdvertisement', () => {
     expect(noble.stopScanningAsync).toHaveBeenCalledOnce();
   });
 
-  it('given a scan startup failure when requesting an advertisement then rejects without stopping scanning', async () => {
+  it('GIVEN a scan startup failure WHEN requesting an advertisement THEN rejects without stopping scanning', async () => {
     noble.waitForPoweredOnAsync.mockResolvedValue(undefined);
     noble.startScanningAsync.mockResolvedValue(undefined);
     noble.stopScanningAsync.mockResolvedValue(undefined);

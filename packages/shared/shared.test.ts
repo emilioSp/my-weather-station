@@ -38,50 +38,50 @@ describe('normalizeUuid', () => {
   it.each([
     { label: 'uppercase hyphenated ID', input: 'FD3D-ABCD', expected: 'fd3dabcd' },
     { label: 'omitted ID', input: undefined, expected: '' },
-  ])('given an $label when normalizing then returns "$expected"', ({ input, expected }) => {
+  ])('GIVEN an $label WHEN normalizing THEN returns "$expected"', ({ input, expected }) => {
     expect(normalizeUuid(input)).toBe(expected);
   });
 });
 
 describe('shared schemas', () => {
-  it('given an indoor meter type when validating it then accepts indoor', () => {
+  it('GIVEN an indoor meter type WHEN validating it THEN accepts indoor', () => {
     expect(meterTypeSchema.parse(METER_TYPES.INDOOR)).toBe(METER_TYPES.INDOOR);
   });
 
-  it('given an unknown meter type when validating it then reports an invalid type value', () => {
+  it('GIVEN an unknown meter type WHEN validating it THEN reports an invalid type value', () => {
     expect(meterTypeSchema.safeParse('other').error?.issues).toEqual([
       expect.objectContaining({ path: [], code: 'invalid_value' }),
     ]);
   });
 
-  it('given an uppercase device ID when validating identifiers then lowercases it and defaults the address to null', () => {
+  it('GIVEN an uppercase device ID WHEN validating identifiers THEN lowercases it and defaults the address to null', () => {
     expect(deviceIdentifiersSchema.parse({ deviceId: 'AbC' })).toEqual({
       deviceId: 'abc',
       address: null,
     });
   });
 
-  it('given no device ID or address when validating identifiers then reports that an identifier is required', () => {
+  it('GIVEN no device ID or address WHEN validating identifiers THEN reports that an identifier is required', () => {
     expect(deviceIdentifiersSchema.safeParse({}).error?.issues).toEqual([
       expect.objectContaining({ path: [], message: 'A device ID or address is required' }),
     ]);
   });
 
-  it('given numeric weather values when validating a reading then preserves the values', () => {
+  it('GIVEN numeric weather values WHEN validating a reading THEN preserves the values', () => {
     expect(weatherReadingSchema.parse(reading)).toEqual(reading);
   });
 
-  it('given an otherwise valid reading with a string battery when validating it then reports only the battery type error', () => {
+  it('GIVEN an otherwise valid reading with a string battery WHEN validating it THEN reports only the battery type error', () => {
     expect(weatherReadingSchema.safeParse({ ...reading, battery: '80' }).error?.issues).toEqual([
       expect.objectContaining({ path: ['battery'], code: 'invalid_type', expected: 'number' }),
     ]);
   });
 
-  it('given a stored measurement when validating it then preserves the snake-case fields', () => {
+  it('GIVEN a stored measurement WHEN validating it THEN preserves the snake-case fields', () => {
     expect(measurementSchema.parse(storedMeasurement)).toEqual(storedMeasurement);
   });
 
-  it('given an otherwise valid measurement with an invalid UUID when validating it then reports only the ID format error', () => {
+  it('GIVEN an otherwise valid measurement with an invalid UUID WHEN validating it THEN reports only the ID format error', () => {
     const result = measurementSchema.safeParse({
       ...storedMeasurement,
       id: 'not-a-uuid',

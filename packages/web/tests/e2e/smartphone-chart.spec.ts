@@ -7,7 +7,7 @@ import { test } from '#tests/utils/test.ts';
 
 test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 
-test('given a smartphone chart with an 11:30 Rome reading when touching and dragging then shows 11:30 and its temperatures', async ({
+test('GIVEN a smartphone chart with an 11:30 Rome reading WHEN touching and dragging THEN shows 11:30 and its temperatures', async ({
   page,
   measurementStore,
 }) => {

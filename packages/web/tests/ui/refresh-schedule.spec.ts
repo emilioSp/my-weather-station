@@ -14,7 +14,7 @@ import {
 } from '#tests/utils/dashboard-scenario.ts';
 import { test } from '#tests/utils/test.ts';
 
-test('given one meter reports later than another when the older meter updates without changing the maximum timestamp then keeps its card and skips the history request', async ({
+test('GIVEN one meter reports later than another WHEN the older meter updates without changing the maximum timestamp THEN keeps its card and skips the history request', async ({
   page,
 }) => {
   const scenario = new DashboardScenario(page);
@@ -53,7 +53,7 @@ test('given one meter reports later than another when the older meter updates wi
   expect(scenario.historyQueries).toHaveLength(1);
 });
 
-test('given a plotted temperature when refreshed history is delayed then the chart stays visible with its previous maximum until the new maximum arrives', async ({
+test('GIVEN a plotted temperature WHEN refreshed history is delayed THEN the chart stays visible with its previous maximum until the new maximum arrives', async ({
   page,
 }) => {
   const scenario = new DashboardScenario(page);
@@ -83,7 +83,7 @@ test('given a plotted temperature when refreshed history is delayed then the cha
   await expect(card.getByTestId('high-value')).toHaveText('26.0°C');
 });
 
-test('given loaded readings when manual refresh and range changes occur between ticks then keeps the original minute boundaries and unchanged charts', async ({
+test('GIVEN loaded readings WHEN manual refresh and range changes occur between ticks THEN keeps the original minute boundaries and unchanged charts', async ({
   page,
 }) => {
   const scenario = new DashboardScenario(page);
@@ -163,7 +163,7 @@ test('given loaded readings when manual refresh and range changes occur between 
   expect(navigations).toHaveLength(0);
 });
 
-test('given a hidden dashboard when a minute passes and visibility returns then refreshes only on scheduled ticks', async ({
+test('GIVEN a hidden dashboard WHEN a minute passes and visibility returns THEN refreshes only on scheduled ticks', async ({
   page,
 }) => {
   const scenario = new DashboardScenario(page);
@@ -223,7 +223,7 @@ test('given a hidden dashboard when a minute passes and visibility returns then 
   await scenario.assertRefreshCount(3);
 });
 
-test('given changed readings when an automatic tick runs in the six-hour range then updates all cards and plotted metric extremes', async ({
+test('GIVEN changed readings WHEN an automatic tick runs in the six-hour range THEN updates all cards and plotted metric extremes', async ({
   page,
 }) => {
   const scenario = new DashboardScenario(page);

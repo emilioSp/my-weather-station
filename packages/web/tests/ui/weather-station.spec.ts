@@ -25,7 +25,7 @@ const history = Object.fromEntries(initialReadings.map((row) => [row.device_name
 
 const latest = Object.fromEntries(initialReadings.map((row) => [row.device_name, row]));
 
-test('given one reporting meter and other empty meters when opening the dashboard then shows its reading and empty cards for the others', async ({
+test('GIVEN one reporting meter and other empty meters WHEN opening the dashboard THEN shows its reading and empty cards for the others', async ({
   page,
 }) => {
   await page.route('**/get-latest-measure?*', async (route) => {
@@ -58,7 +58,7 @@ test('given one reporting meter and other empty meters when opening the dashboar
   await expect(page.getByRole('button', { name: 'Refresh readings' })).toBeEnabled();
 });
 
-test('given history for an unconfigured meter when opening the dashboard then renders history only for configured meters', async ({
+test('GIVEN history for an unconfigured meter WHEN opening the dashboard THEN renders history only for configured meters', async ({
   page,
 }) => {
   await page.route('**/get-latest-measure?*', async (route) => {
@@ -80,7 +80,7 @@ test('given history for an unconfigured meter when opening the dashboard then re
   await expect(page.locator('[id="history-unconfigured-device"]')).toHaveCount(0);
 });
 
-test('given a distant chart when scrolling to it and back then its plot mounts once approached and remains available', async ({
+test('GIVEN a distant chart WHEN scrolling to it and back THEN its plot mounts once approached and remains available', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1024, height: 714 });
@@ -112,7 +112,7 @@ for (const { motion, label, animation, outcome } of [
     outcome: 'appears without animation',
   },
 ] as const) {
-  test(`given ${label} when zooming into the chart then the new plot ${outcome}`, async ({
+  test(`GIVEN ${label} WHEN zooming into the chart THEN the new plot ${outcome}`, async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: motion });
@@ -133,7 +133,7 @@ for (const { motion, label, animation, outcome } of [
   });
 }
 
-test('given a delayed history response when opening the dashboard then shows placeholders followed by the loaded chart', async ({
+test('GIVEN a delayed history response WHEN opening the dashboard THEN shows placeholders followed by the loaded chart', async ({
   page,
 }) => {
   const { promise: historyReady, resolve: releaseHistory } = Promise.withResolvers<void>();

@@ -8,7 +8,7 @@ import { calculateHeatIndex } from '#meters/utils/calculateHeatIndex.util.ts';
 import { formatMeasurement } from '#meters/utils/formatMeasurement.util.ts';
 
 describe('meter calculations', () => {
-  it('given 20 percent humidity and 12 degrees Celsius when calculating dew point then returns minus 10.3 degrees', () => {
+  it('GIVEN 20 percent humidity and 12 degrees Celsius WHEN calculating dew point THEN returns minus 10.3 degrees', () => {
     expect(calculateDewPoint({ humidity: 20, temperature: 12 })).toBe(-10.3);
   });
 
@@ -17,13 +17,13 @@ describe('meter calculations', () => {
     { label: 'hot dry', temperature: 35, humidity: 10, expected: 31.9 },
     { label: 'hot humid', temperature: 30, humidity: 90, expected: 40.8 },
   ])(
-    'given $label readings when calculating heat index then returns $expected degrees Celsius',
+    'GIVEN $label readings WHEN calculating heat index THEN returns $expected degrees Celsius',
     ({ temperature, humidity, expected }) => {
       expect(calculateHeatIndex({ temperature, humidity })).toBe(expected);
     },
   );
 
-  it('given a timestamp with milliseconds when formatting a measurement then returns UTC time at second precision', () => {
+  it('GIVEN a timestamp with milliseconds WHEN formatting a measurement THEN returns UTC time at second precision', () => {
     expect(
       formatMeasurement({
         id: '123e4567-e89b-12d3-a456-426614174000',

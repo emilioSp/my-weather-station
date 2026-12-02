@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 describe('Site icon assets', () => {
-  it('given the favicon asset when reading its SVG then contains the thermometer shape and theme colors', () => {
+  it('GIVEN the favicon asset WHEN reading its SVG THEN contains the thermometer shape and theme colors', () => {
     const favicon = readFileSync(new URL('../public/favicon.svg', import.meta.url), 'utf8');
 
     expect(favicon).toContain('M160 64c-26.5 0-48 21.5-48 48');
@@ -17,7 +17,7 @@ describe('Site icon assets', () => {
     { label: 'Android 192px', file: 'android-chrome-192x192.png', size: 192 },
     { label: 'Android 512px', file: 'android-chrome-512x512.png', size: 512 },
   ])(
-    'given the $label icon when reading its PNG header then matches the declared dimensions',
+    'GIVEN the $label icon WHEN reading its PNG header THEN matches the declared dimensions',
     ({ file, size }) => {
       const image = readFileSync(new URL(`../public/${file}`, import.meta.url));
 
@@ -28,7 +28,7 @@ describe('Site icon assets', () => {
     },
   );
 
-  it('given the web manifest when reading its metadata then declares the station name and Android icon sizes', () => {
+  it('GIVEN the web manifest WHEN reading its metadata THEN declares the station name and Android icon sizes', () => {
     const manifest = JSON.parse(
       readFileSync(new URL('../public/site.webmanifest', import.meta.url), 'utf8'),
     );

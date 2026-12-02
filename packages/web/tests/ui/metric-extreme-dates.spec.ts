@@ -111,7 +111,7 @@ for (const { label, deviceIndex, metric, expectedDates } of [
     expectedDates: ['06 Oct · 11:00', '06 Oct · 11:00'],
   },
 ]) {
-  test(`given two sensors when viewing ${label} extrema then shows that sensor's measurement dates`, async ({
+  test(`GIVEN two sensors WHEN viewing ${label} extrema THEN shows that sensor's measurement dates`, async ({
     page,
   }) => {
     await mockDashboard({ page, fixture: readFixture('two-sensors-and-single-measurement') });
@@ -122,7 +122,7 @@ for (const { label, deviceIndex, metric, expectedDates } of [
   });
 }
 
-test('given empty history when zooming in then shows three empty charts and placeholders without dates', async ({
+test('GIVEN empty history WHEN zooming in THEN shows three empty charts and placeholders without dates', async ({
   page,
 }) => {
   await mockDashboard({ page, fixture: readFixture('empty-history') });

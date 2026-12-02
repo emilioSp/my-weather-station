@@ -10,7 +10,7 @@ const environmentInput = (devices: unknown[]) => ({
 });
 
 describe('web environment', () => {
-  it('given ordered named devices with supported icons when parsing configuration then preserves device order and icons', () => {
+  it('GIVEN ordered named devices with supported icons WHEN parsing configuration THEN preserves device order and icons', () => {
     const result = environmentSchema.parse(
       environmentInput([
         { deviceName: 'garden', icon: 'FaSeedling' },
@@ -39,7 +39,7 @@ describe('web environment', () => {
       ]),
     ],
     ['unsupported icon', JSON.stringify([{ deviceName: 'kitchen', icon: 'FaCloud' }])],
-  ])('given %s when parsing configuration then rejects it', (_caseName, devices) => {
+  ])('GIVEN %s WHEN parsing configuration THEN rejects it', (_caseName, devices) => {
     expect(
       environmentSchema.safeParse({
         ...environmentInput([]),

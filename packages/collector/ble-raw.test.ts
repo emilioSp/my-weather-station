@@ -29,7 +29,7 @@ afterEach(() => {
 });
 
 describe('BLE diagnostics', () => {
-  it('given repeated advertisements when scanning then logs one packet and one discovered device', async () => {
+  it('GIVEN repeated advertisements WHEN scanning THEN logs one packet and one discovered device', async () => {
     vi.resetModules();
     noble.state = 'poweredOn';
     noble.startScanningAsync.mockImplementation(async () => {
@@ -50,7 +50,7 @@ describe('BLE diagnostics', () => {
     expect(noble.listenerCount('discover')).toBe(0);
   });
 
-  it('given a powered off adapter when it becomes powered on then starts and stops scanning', async () => {
+  it('GIVEN a powered off adapter WHEN it becomes powered on THEN starts and stops scanning', async () => {
     vi.resetModules();
     noble.state = 'poweredOff';
     noble.startScanningAsync.mockResolvedValue(undefined);
@@ -68,7 +68,7 @@ describe('BLE diagnostics', () => {
     expect(noble.listenerCount('stateChange')).toBe(0);
   });
 
-  it('given a powered off adapter when access is denied then reports the error without scanning', async () => {
+  it('GIVEN a powered off adapter WHEN access is denied THEN reports the error without scanning', async () => {
     vi.resetModules();
     noble.state = 'poweredOff';
     vi.spyOn(console, 'log').mockImplementation(() => {});

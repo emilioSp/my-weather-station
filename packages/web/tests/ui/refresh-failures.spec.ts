@@ -13,7 +13,7 @@ import {
 } from '#tests/utils/dashboard-scenario.ts';
 import { test } from '#tests/utils/test.ts';
 
-test('given a history error when manually refreshing with the same latest timestamp then keeps the error without fetching history again', async ({
+test('GIVEN a history error WHEN manually refreshing with the same latest timestamp THEN keeps the error without fetching history again', async ({
   page,
 }) => {
   const scenario = new DashboardScenario(page);
@@ -68,7 +68,7 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
     currentReadingCount: 1,
   },
 ]) {
-  test(`given an initial ${section} error when the next tick succeeds then clears the error and displays readings and history`, async ({
+  test(`GIVEN an initial ${section} error WHEN the next tick succeeds THEN clears the error and displays readings and history`, async ({
     page,
   }) => {
     const scenario = new DashboardScenario(page);
@@ -110,7 +110,7 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
     await scenario.assertRefreshCount(2);
   });
 
-  test(`given loaded data when manual ${section} refresh fails then shows the ${section} error and recovers on the next tick`, async ({
+  test(`GIVEN loaded data WHEN manual ${section} refresh fails THEN shows the ${section} error and recovers on the next tick`, async ({
     page,
   }) => {
     const scenario = new DashboardScenario(page);
@@ -179,7 +179,7 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
     expect(scenario.historyQueries).toHaveLength(historyCount + 1);
   });
 
-  test(`given loaded data when automatic ${section} refresh fails then shows the ${section} error and recovers on the next tick`, async ({
+  test(`GIVEN loaded data WHEN automatic ${section} refresh fails THEN shows the ${section} error and recovers on the next tick`, async ({
     page,
   }) => {
     const scenario = new DashboardScenario(page);
@@ -247,7 +247,7 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
     expect(scenario.historyQueries).toHaveLength(historyCount + 1);
   });
 
-  test(`given a scheduled ${section} error when manually retrying before the next tick then immediately restores the failed section`, async ({
+  test(`GIVEN a scheduled ${section} error WHEN manually retrying before the next tick THEN immediately restores the failed section`, async ({
     page,
   }) => {
     const scenario = new DashboardScenario(page);

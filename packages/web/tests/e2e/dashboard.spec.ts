@@ -5,7 +5,7 @@ import readings from '#tests/fixtures/weather-station/two-recent-readings.json' 
 import { test } from '#tests/utils/test.ts';
 import { WEATHER_METRICS } from '#utils/weather-metrics.ts';
 
-test('given 18 and 20 degree readings when opening the dashboard then the API supplies the 20 degree card and 18 degree chart low', async ({
+test('GIVEN 18 and 20 degree readings WHEN opening the dashboard THEN the API supplies the 20 degree card and 18 degree chart low', async ({
   page,
   measurementStore,
 }) => {
@@ -54,7 +54,7 @@ for (const { metric, label, expectedReadout } of [
   { metric: WEATHER_METRICS.HUMIDITY, label: 'humidity', expectedReadout: '65%' },
   { metric: WEATHER_METRICS.DEW_POINT, label: 'dew point', expectedReadout: '13.0°C' },
 ]) {
-  test(`given stored readings when hovering the latest ${label} reading then shows ${expectedReadout}`, async ({
+  test(`GIVEN stored readings WHEN hovering the latest ${label} reading THEN shows ${expectedReadout}`, async ({
     page,
     measurementStore,
   }) => {
@@ -101,7 +101,7 @@ for (const { metric, label, expectedReadout } of [
   });
 }
 
-test('given a loaded reading when a newer stored reading is manually refreshed then updates the card and maximum date and value', async ({
+test('GIVEN a loaded reading WHEN a newer stored reading is manually refreshed THEN updates the card and maximum date and value', async ({
   page,
   measurementStore,
 }) => {
@@ -134,7 +134,7 @@ test('given a loaded reading when a newer stored reading is manually refreshed t
   );
 });
 
-test('given unchanged stored readings when manually refreshing then retains the card and chart maximum', async ({
+test('GIVEN unchanged stored readings WHEN manually refreshing THEN retains the card and chart maximum', async ({
   page,
   measurementStore,
 }) => {
@@ -175,7 +175,7 @@ for (const { direction, firstRange, secondRange, lastRange, lowValue, lowAgeHour
     lowAgeHours: 14,
   },
 ]) {
-  test(`given a fourteen-hour-old minimum when zooming ${direction} to the limit then shows ${lastRange} and disables that control`, async ({
+  test(`GIVEN a fourteen-hour-old minimum WHEN zooming ${direction} to the limit THEN shows ${lastRange} and disables that control`, async ({
     page,
     measurementStore,
   }) => {
@@ -211,7 +211,7 @@ for (const { direction, firstRange, secondRange, lastRange, lowValue, lowAgeHour
   });
 }
 
-test('given a meter without readings when opening the dashboard then shows an empty card without requesting history', async ({
+test('GIVEN a meter without readings WHEN opening the dashboard THEN shows an empty card without requesting history', async ({
   page,
   measurementStore,
 }) => {
@@ -228,7 +228,7 @@ test('given a meter without readings when opening the dashboard then shows an em
   await expect(page.getByLabel('Current readings')).toContainText(measurementStore.deviceName);
 });
 
-test('given an empty meter when its first reading is stored and manually refreshed then replaces the empty card with the reading and chart', async ({
+test('GIVEN an empty meter WHEN its first reading is stored and manually refreshed THEN replaces the empty card with the reading and chart', async ({
   page,
   measurementStore,
 }) => {
