@@ -5,12 +5,12 @@ technology constraints. Dependency versions are recorded in the workspace manife
 
 ## Runtime and workspaces
 
-| Technology                        | Role                                                                                                                              |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Node.js 26                        | Runs the collector and tooling, including native TypeScript stripping and Temporal. [.nvmrc](../.nvmrc) currently selects 26.7.0. |
-| TypeScript and ECMAScript modules | Application source and type checking. The collector runs TypeScript directly; Vite bundles the web app.                           |
-| npm workspaces                    | Manages the collector, API, web, and shared packages in one repository with a shared lockfile.                                    |
-| Zod                               | Validates configuration and measurement data; shared domain types are inferred from schemas.                                      |
+| Technology                        | Role                                                                                                                               |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Node.js 26                        | Runs the collector and tooling, including native TypeScript stripping and Temporal. [.nvmrc](../.nvmrc) currently selects 26.15.1. |
+| TypeScript and ECMAScript modules | Application source and type checking. The collector runs TypeScript directly; Vite bundles the web app.                            |
+| npm workspaces                    | Manages the collector, API, web, and shared packages in one repository with a shared lockfile.                                     |
+| Zod                               | Validates configuration and measurement data; shared domain types are inferred from schemas.                                       |
 
 The [collector](../packages/collector/package.json) owns BLE and database writes. The [web app](../packages/web/package.json) owns browser code. The
 [shared package](../packages/shared/package.json) owns measurement schemas and UUID normalization without Node or browser APIs.

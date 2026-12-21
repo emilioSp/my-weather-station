@@ -1,4 +1,4 @@
-FROM node:26-alpine AS dependencies
+FROM node:26.15.1-alpine AS dependencies
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -8,7 +8,7 @@ COPY packages/shared/package.json ./packages/shared/
 COPY packages/web/package.json ./packages/web/
 RUN npm ci --omit=dev --workspace @wx/api
 
-FROM node:26-alpine
+FROM node:26.15.1-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 

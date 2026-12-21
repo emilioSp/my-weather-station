@@ -1,4 +1,4 @@
-FROM node:26-bookworm-slim AS dependencies
+FROM node:26.15.1-bookworm-slim AS dependencies
 
 WORKDIR /app
 
@@ -18,7 +18,7 @@ COPY packages/web/package.json ./packages/web/
 COPY packages/shared/package.json ./packages/shared/
 RUN npm ci --omit=dev --workspace @wx/collector
 
-FROM node:26-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 
 WORKDIR /app
 

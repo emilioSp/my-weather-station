@@ -41,7 +41,7 @@ import { createMeter } from '#meters/meter.factory.ts';
 
 ## Prerequisites
 
-- Node.js 26 or newer, for native TypeScript support
+- Node.js 26.15.1 (run `nvm install` from the repository root)
 - A modern browser for the web app
 - A Bluetooth adapter, and Bluetooth permission for the terminal or Node.js
 - Docker or another Docker-compatible container runtime
