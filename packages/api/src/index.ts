@@ -7,7 +7,7 @@ import database from '@wx/shared/db.ts';
 import { app } from '#app';
 
 const server = serve({ fetch: app.fetch, port: Number(process.env.PORT ?? 3000) }, ({ port }) => {
-  console.log(`API listening on port ${port}`);
+  console.log(`API listening on port ${port} (Node.js ${process.version})`);
 });
 
 const shutdown = async (): Promise<void> => {

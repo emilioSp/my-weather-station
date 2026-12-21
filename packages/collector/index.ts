@@ -35,6 +35,8 @@ const run = async (): Promise<void> => {
 const FIVE_MINUTES = 300_000;
 
 try {
+  console.log(`Collector starting (Node.js ${process.version})`);
+
   while (true) {
     await run();
     console.log(`sleep ${FIVE_MINUTES}ms`);
