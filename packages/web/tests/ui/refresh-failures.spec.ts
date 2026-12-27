@@ -92,7 +92,7 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
     responses.readings = { status: 200, json: changedReadings };
     responses.history = { status: 200, json: changedHistory };
 
-    await scenario.advanceClockToSecond(60);
+    await scenario.advanceClockToSecond(300);
 
     // Advance browser deadlines explicitly until this refresh completes.
     await expect
@@ -138,7 +138,7 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
     responses.readings = errorResponses.readings;
     responses.history = errorResponses.history;
 
-    await scenario.advanceClockToSecond(55);
+    await scenario.advanceClockToSecond(295);
     await scenario.button().click();
 
     // Advance browser deadlines explicitly until this refresh completes.
@@ -162,7 +162,7 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
     responses.readings = { status: 200, json: changedReadings };
     responses.history = { status: 200, json: changedHistory };
     const historyCount = scenario.historyQueries.length;
-    await scenario.advanceClockToSecond(60);
+    await scenario.advanceClockToSecond(300);
     // Advance browser deadlines explicitly until this refresh completes.
     await expect
       .poll(async () => {
@@ -207,7 +207,7 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
     responses.readings = errorResponses.readings;
     responses.history = errorResponses.history;
 
-    await scenario.advanceClockToSecond(60);
+    await scenario.advanceClockToSecond(300);
 
     // Advance browser deadlines explicitly until this refresh completes.
     await expect
@@ -230,7 +230,7 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
     responses.readings = { status: 200, json: changedReadings };
     responses.history = { status: 200, json: changedHistory };
     const historyCount = scenario.historyQueries.length;
-    await scenario.advanceClockToSecond(120);
+    await scenario.advanceClockToSecond(600);
     // Advance browser deadlines explicitly until this refresh completes.
     await expect
       .poll(async () => {
@@ -271,7 +271,7 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
       .toBe(true);
     responses.readings = errorResponses.readings;
     responses.history = errorResponses.history;
-    await scenario.advanceClockToSecond(60);
+    await scenario.advanceClockToSecond(300);
     // Advance browser deadlines explicitly until this refresh completes.
     await expect
       .poll(async () => {
@@ -284,7 +284,7 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
     await expect(page.getByText(errorMessage, { exact: true })).toBeVisible();
     responses.readings = { status: 200, json: changedReadings };
     responses.history = { status: 200, json: changedHistory };
-    await scenario.advanceClockToSecond(75);
+    await scenario.advanceClockToSecond(315);
     await scenario.button().click();
     // Advance browser deadlines explicitly until this refresh completes.
     await expect
@@ -300,6 +300,6 @@ for (const { section, errorResponses, errorMessage, currentReadingCount } of [
     await expect(summary.getByTestId('high-value')).toHaveText('26.0°C');
     await expect(summary.locator('time').last()).toHaveText('06 Oct · 14:00');
     await scenario.assertRefreshCount(3);
-    expect(await page.evaluate(() => Date.now())).toBeLessThan(startTime + 120_000);
+    expect(await page.evaluate(() => Date.now())).toBeLessThan(startTime + 600_000);
   });
 }

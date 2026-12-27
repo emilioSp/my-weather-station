@@ -113,13 +113,12 @@ export const useWeatherStation = () => {
     setIsRefreshing(false);
   };
 
-  // If the user switches to Last 6 hours 30 seconds into the timer,
-  // the refresh still runs at 60 seconds and uses the new range.
+  // Use the latest range without restarting the refresh timer.
   const refreshOnSchedule = React.useEffectEvent(refreshMeasurements);
 
   React.useEffect(() => {
     void refreshOnSchedule();
-    const interval = setInterval(() => void refreshOnSchedule(), 60_000);
+    const interval = setInterval(() => void refreshOnSchedule(), 5 * 60_000);
 
     return () => clearInterval(interval);
   }, []);

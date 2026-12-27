@@ -83,7 +83,7 @@ test('GIVEN a plotted temperature WHEN refreshed history is delayed THEN the cha
   await expect(card.getByTestId('high-value')).toHaveText('26.0°C');
 });
 
-test('GIVEN loaded readings WHEN manual refresh and range changes occur between ticks THEN keeps the original minute boundaries and unchanged charts', async ({
+test('GIVEN loaded readings WHEN manual refresh and range changes occur between ticks THEN keeps the original five-minute schedule and unchanged charts', async ({
   page,
 }) => {
   const scenario = new DashboardScenario(page);
@@ -109,9 +109,9 @@ test('GIVEN loaded readings WHEN manual refresh and range changes occur between 
   page.on('framenavigated', (frame) => {
     if (frame === page.mainFrame()) navigations.push(frame.url());
   });
-  await scenario.advanceClockToSecond(59);
+  await scenario.advanceClockToSecond(299);
   await scenario.assertRefreshCount(1);
-  await scenario.advanceClockToSecond(60);
+  await scenario.advanceClockToSecond(300);
   // Advance browser deadlines explicitly until this refresh completes.
   await expect
     .poll(async () => {
@@ -126,7 +126,7 @@ test('GIVEN loaded readings WHEN manual refresh and range changes occur between 
   const summary = page.locator(`[id="history-${primaryDevice}"] section`).first();
   await expect(summary.getByTestId('high-value')).toHaveText('26.0°C');
   await expect(summary.locator('time').last()).toHaveText('06 Oct · 14:00');
-  await scenario.advanceClockToSecond(80);
+  await scenario.advanceClockToSecond(320);
   await scenario.button().click();
   // Advance browser deadlines explicitly until this refresh completes.
   await expect
@@ -136,7 +136,7 @@ test('GIVEN loaded readings WHEN manual refresh and range changes occur between 
       return scenario.button().isEnabled();
     })
     .toBe(true);
-  await scenario.advanceClockToSecond(90);
+  await scenario.advanceClockToSecond(330);
   await page.getByRole('button', { name: 'Zoom in' }).click();
   // Advance browser deadlines explicitly until this refresh completes.
   await expect
@@ -147,9 +147,9 @@ test('GIVEN loaded readings WHEN manual refresh and range changes occur between 
     })
     .toBe(true);
   await expect(page.getByText('Last day', { exact: true })).toBeVisible();
-  await scenario.advanceClockToSecond(119);
+  await scenario.advanceClockToSecond(599);
   await scenario.assertRefreshCount(3);
-  await scenario.advanceClockToSecond(120);
+  await scenario.advanceClockToSecond(600);
   // Advance browser deadlines explicitly until this refresh completes.
   await expect
     .poll(async () => {
@@ -163,7 +163,7 @@ test('GIVEN loaded readings WHEN manual refresh and range changes occur between 
   expect(navigations).toHaveLength(0);
 });
 
-test('GIVEN a hidden dashboard WHEN a minute passes and visibility returns THEN refreshes only on scheduled ticks', async ({
+test('GIVEN a hidden dashboard WHEN five minutes pass and visibility returns THEN refreshes only on scheduled ticks', async ({
   page,
 }) => {
   const scenario = new DashboardScenario(page);
@@ -192,7 +192,7 @@ test('GIVEN a hidden dashboard WHEN a minute passes and visibility returns THEN 
     Object.defineProperty(document, 'hidden', { configurable: true, value: true });
     document.dispatchEvent(new Event('visibilitychange'));
   });
-  await scenario.advanceClockToSecond(60);
+  await scenario.advanceClockToSecond(300);
   // Advance browser deadlines explicitly until this refresh completes.
   await expect
     .poll(async () => {
@@ -202,16 +202,16 @@ test('GIVEN a hidden dashboard WHEN a minute passes and visibility returns THEN 
     })
     .toBe(true);
   await scenario.assertRefreshCount(2);
-  await scenario.advanceClockToSecond(70);
+  await scenario.advanceClockToSecond(310);
   await page.evaluate(() => {
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
     Object.defineProperty(document, 'hidden', { configurable: true, value: false });
     document.dispatchEvent(new Event('visibilitychange'));
     window.dispatchEvent(new Event('focus'));
   });
-  await scenario.advanceClockToSecond(119);
+  await scenario.advanceClockToSecond(599);
   await scenario.assertRefreshCount(2);
-  await scenario.advanceClockToSecond(120);
+  await scenario.advanceClockToSecond(600);
   // Advance browser deadlines explicitly until this refresh completes.
   await expect
     .poll(async () => {
@@ -261,7 +261,7 @@ test('GIVEN changed readings WHEN an automatic tick runs in the six-hour range T
 
   responses.readings = { status: 200, json: changedReadings };
   responses.history = { status: 200, json: changedHistory };
-  await scenario.advanceClockToSecond(60);
+  await scenario.advanceClockToSecond(300);
   // Advance browser deadlines explicitly until this refresh completes.
   await expect
     .poll(async () => {

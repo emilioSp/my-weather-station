@@ -46,7 +46,7 @@ test(`GIVEN pending initial requests WHEN ticks pass before history succeeds THE
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const refreshCount = 1;
-  const firstBusyTick = 60;
+  const firstBusyTick = 300;
   await scenario.assertRefreshCount(refreshCount);
   await expect(scenario.button()).toBeVisible();
   await expect(scenario.button()).toBeDisabled();
@@ -57,9 +57,9 @@ test(`GIVEN pending initial requests WHEN ticks pass before history succeeds THE
   await expect.poll(() => scenario.historyQueries.length).toBe(1);
   await expect(page.getByLabel('Current readings')).toContainText('25.0°C');
   await expect(scenario.button()).toBeDisabled();
-  await scenario.advanceClockToSecond(firstBusyTick + 60);
+  await scenario.advanceClockToSecond(firstBusyTick + 300);
   await scenario.assertRefreshCount(refreshCount);
-  await scenario.advanceClockToSecond(firstBusyTick + 75);
+  await scenario.advanceClockToSecond(firstBusyTick + 315);
 
   history.resolve();
   // Advance browser deadlines explicitly until this refresh completes.
@@ -76,9 +76,9 @@ test(`GIVEN pending initial requests WHEN ticks pass before history succeeds THE
     page.locator(`[id="history-${primaryDevice}"]`).getByTestId('high-value').first(),
   ).toHaveText('25.0°C');
 
-  await scenario.advanceClockToSecond(firstBusyTick + 119);
+  await scenario.advanceClockToSecond(firstBusyTick + 599);
   await scenario.assertRefreshCount(refreshCount);
-  await scenario.advanceClockToSecond(firstBusyTick + 120);
+  await scenario.advanceClockToSecond(firstBusyTick + 600);
   // Advance browser deadlines explicitly until this refresh completes.
   await expect
     .poll(async () => {
@@ -134,12 +134,12 @@ test(`GIVEN pending manual requests WHEN ticks pass before history succeeds THEN
   responses.history = { status: 200, json: changedHistory };
   gates.readings = readings.promise;
   gates.history = history.promise;
-  await scenario.advanceClockToSecond(55);
+  await scenario.advanceClockToSecond(295);
 
   await scenario.button().click();
 
   const refreshCount = 2;
-  const firstBusyTick = 60;
+  const firstBusyTick = 300;
   await scenario.assertRefreshCount(refreshCount);
   await expect(scenario.button()).toBeVisible();
   await expect(scenario.button()).toBeDisabled();
@@ -150,9 +150,9 @@ test(`GIVEN pending manual requests WHEN ticks pass before history succeeds THEN
   await expect.poll(() => scenario.historyQueries.length).toBe(2);
   await expect(page.getByLabel('Current readings')).toContainText('26.0°C');
   await expect(scenario.button()).toBeDisabled();
-  await scenario.advanceClockToSecond(firstBusyTick + 60);
+  await scenario.advanceClockToSecond(firstBusyTick + 300);
   await scenario.assertRefreshCount(refreshCount);
-  await scenario.advanceClockToSecond(firstBusyTick + 75);
+  await scenario.advanceClockToSecond(firstBusyTick + 315);
 
   history.resolve();
   // Advance browser deadlines explicitly until this refresh completes.
@@ -169,9 +169,9 @@ test(`GIVEN pending manual requests WHEN ticks pass before history succeeds THEN
     page.locator(`[id="history-${primaryDevice}"]`).getByTestId('high-value').first(),
   ).toHaveText('26.0°C');
 
-  await scenario.advanceClockToSecond(firstBusyTick + 119);
+  await scenario.advanceClockToSecond(firstBusyTick + 599);
   await scenario.assertRefreshCount(refreshCount);
-  await scenario.advanceClockToSecond(firstBusyTick + 120);
+  await scenario.advanceClockToSecond(firstBusyTick + 600);
   // Advance browser deadlines explicitly until this refresh completes.
   await expect
     .poll(async () => {
@@ -227,10 +227,10 @@ test(`GIVEN pending automatic requests WHEN ticks pass before history fails THEN
   responses.history = { status: 200, json: changedHistory };
   gates.readings = readings.promise;
   gates.history = history.promise;
-  await scenario.advanceClockToSecond(60);
+  await scenario.advanceClockToSecond(300);
 
   const refreshCount = 2;
-  const firstBusyTick = 120;
+  const firstBusyTick = 600;
   await scenario.assertRefreshCount(refreshCount);
   await expect(scenario.button()).toBeVisible();
   await expect(scenario.button()).toBeDisabled();
@@ -241,9 +241,9 @@ test(`GIVEN pending automatic requests WHEN ticks pass before history fails THEN
   await expect.poll(() => scenario.historyQueries.length).toBe(2);
   await expect(page.getByLabel('Current readings')).toContainText('26.0°C');
   await expect(scenario.button()).toBeDisabled();
-  await scenario.advanceClockToSecond(firstBusyTick + 60);
+  await scenario.advanceClockToSecond(firstBusyTick + 300);
   await scenario.assertRefreshCount(refreshCount);
-  await scenario.advanceClockToSecond(firstBusyTick + 75);
+  await scenario.advanceClockToSecond(firstBusyTick + 315);
 
   responses.history = { status: 500, json: { error: { message: 'Chart history unavailable' } } };
 
@@ -264,9 +264,9 @@ test(`GIVEN pending automatic requests WHEN ticks pass before history fails THEN
     }),
   ).toBeVisible();
 
-  await scenario.advanceClockToSecond(firstBusyTick + 119);
+  await scenario.advanceClockToSecond(firstBusyTick + 599);
   await scenario.assertRefreshCount(refreshCount);
-  await scenario.advanceClockToSecond(firstBusyTick + 120);
+  await scenario.advanceClockToSecond(firstBusyTick + 600);
   // Advance browser deadlines explicitly until this refresh completes.
   await expect
     .poll(async () => {
